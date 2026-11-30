@@ -5,7 +5,7 @@
 - icon.png: 512 x 512, 32-bit PNG. The adaptive icon's visible 72 dp area (18..90 of the 108 dp canvas) fills the
   square, the same symbol and color as the launcher icon. Google Play adds the rounded corners and the shadow itself.
 - featureGraphic.png: 1024 x 500, 24-bit PNG (no alpha), in English and Turkish.
-- phoneScreenshots/1.png, 2.png: 1080 x 1920, 24-bit PNG, a caption above a screenshot from docs/. Play accepts a long
+- phoneScreenshots/1.png to 3.png: 1080 x 1920, 24-bit PNG, a caption above a screenshot from docs/. Play accepts a long
   side of at most twice the short side, so the phone's own screenshots (about 1:2.1) are cut at the bottom.
 
 Each page is drawn by headless Chrome (no window on the screen, its own temporary profile) and saved with Pillow in the
@@ -45,6 +45,7 @@ TEXTS = {
         "rows": [("USB debugging", "Developer options", "On", "risk"),
                  ("Wireless debugging", "Developer options", "Off", "safe")],
         "shots": [("docs/screen-main.png", "Debugging left on?<br>Watchdog reminds you."),
+                  ("docs/screen-intro.png", "A short tour on first start,<br>in your language."),
                   ("docs/screen-language.png", "English or Turkish,<br>chosen in the app.")],
     },
     "tr-TR": {
@@ -52,6 +53,7 @@ TEXTS = {
         "rows": [("USB hata ayıklama", "Geliştirici seçenekleri", "Açık", "risk"),
                  ("Kablosuz hata ayıklama", "Geliştirici seçenekleri", "Kapalı", "safe")],
         "shots": [("docs/screen-main-tr.png", "Hata ayıklama açık mı kaldı?<br>Watchdog hatırlatır."),
+                  ("docs/screen-intro-tr.png", "İlk açılışta kısa bir tanıtım,<br>dili de orada seçersiniz."),
                   ("docs/screen-language-tr.png", "Türkçe ya da İngilizce,<br>uygulamanın içinden seçilir.")],
     },
 }
