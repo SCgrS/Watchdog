@@ -17,7 +17,6 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -29,14 +28,14 @@ import kotlin.math.roundToInt
  *
  * Back, Next and Skip move through it. The pages can also be swiped. The back gesture goes to the previous page and
  * closes the introduction on the first one. The language can be chosen at the top left.
+ *
+ * It counts as seen only when the user leaves it: Skip, Get started, or back on the first page. If the app is closed
+ * while it is open (swiped away from recent apps, or stopped by the system), it opens again on the next start.
  */
 class IntroActivity : Activity() {
     private lateinit var store: Store
     private lateinit var pages: List<View>
     private var page = 0
-
-    /** An [OnBackInvokedCallback] on Android 13 and later, kept as [Any] so the class loads on Android 12 too. */
-    private var backCallback: Any? = null
 
     /** The introduction is in the app's chosen language, like the main screen. */
     override fun attachBaseContext(newBase: Context) {
@@ -47,9 +46,6 @@ class IntroActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_intro)
         store = Store(this)
-        // Counted as seen as soon as it opens: If the user leaves halfway, it does not come back by itself. About opens
-        // it again.
-        store.introSeen = true
         pages = listOf(find(R.id.intro_page_1), find(R.id.intro_page_2), find(R.id.intro_page_3))
         applyInsets()
         buildDots()
@@ -57,12 +53,15 @@ class IntroActivity : Activity() {
             if (SettingsReader.autoBlockerIsSystemApp(this)) View.VISIBLE else View.GONE
 
         showLanguage()
-        find<View>(R.id.intro_skip).setOnClickListener { finish() }
+        find<View>(R.id.intro_skip).setOnClickListener { close() }
         find<Button>(R.id.intro_back).setOnClickListener { go(page - 1) }
-        find<Button>(R.id.intro_next).setOnClickListener { if (page == pages.lastIndex) finish() else go(page + 1) }
+        find<Button>(R.id.intro_next).setOnClickListener { if (page == pages.lastIndex) close() else go(page + 1) }
         find<Button>(R.id.intro_allow).setOnClickListener { allowNotifications() }
         setUpSwipe()
-        if (Build.VERSION.SDK_INT >= 33) backCallback = OnBackInvokedCallback { go(page - 1) }
+        // Back goes one page back, and on the first page leaves the introduction as seen.
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
+        }
 
         show(savedInstanceState?.getInt(KEY_PAGE, 0) ?: 0, animate = false)
     }
@@ -90,7 +89,17 @@ class IntroActivity : Activity() {
     @SuppressLint("GestureBackNavigation")
     @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
     override fun onBackPressed() {
-        if (page > 0) go(page - 1) else super.onBackPressed()
+        back()
+    }
+
+    private fun back() {
+        if (page > 0) go(page - 1) else close()
+    }
+
+    /** Leaving the introduction on purpose: Only now it counts as seen. */
+    private fun close() {
+        store.introSeen = true
+        finish()
     }
 
     /**
@@ -143,17 +152,6 @@ class IntroActivity : Activity() {
         find<View>(R.id.intro_skip).visibility = if (page == pages.lastIndex) View.INVISIBLE else View.VISIBLE
         showDots()
         showNotificationState()
-        updateBackCallback()
-    }
-
-    /** The back gesture goes to the previous page. On the first page no callback is set, so Android closes the screen. */
-    private fun updateBackCallback() {
-        if (Build.VERSION.SDK_INT < 33) return
-        val callback = backCallback as? OnBackInvokedCallback ?: return
-        onBackInvokedDispatcher.unregisterOnBackInvokedCallback(callback)
-        if (page > 0) {
-            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback)
-        }
     }
 
     private fun buildDots() {

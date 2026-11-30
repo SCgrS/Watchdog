@@ -403,7 +403,9 @@ dark). The status card is the main element of the screen.
   same page. The main screen below remembers the language it was built in and rebuilds itself when it comes back. The
   back gesture goes one page back and closes the introduction on the first page (`OnBackInvokedCallback` from Android
   13, `onBackPressed` on Android 12). It opens by itself while `Store.introSeen` is false, so also once after the update
-  that brought it, and counts as seen as soon as it opens. About › How Watchdog works opens it again. While it has not
+  that brought it. It counts as seen only when the user leaves it with Skip, Get started or back on the first page: If
+  the app is closed while it is open, it opens again on the next start (the owner's report, 2026-11-30: It had counted
+  as seen as soon as it opened). About › How Watchdog works opens it again. While it has not
   been seen, the main screen does not ask for the notification permission itself: The introduction's last page does,
   and the main screen asks after it only if the permission was still not asked. Page 1 must fit the screen without
   scrolling on the Samsung test phone with its wider font: The badge is 72 dp and the setting rows are tight.

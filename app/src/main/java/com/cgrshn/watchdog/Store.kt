@@ -50,7 +50,7 @@ class Store(context: Context) {
         get() = prefs.getBoolean("notification_permission_asked", false)
         set(value) { prefs.edit().putBoolean("notification_permission_asked", value).commit() }
 
-    /** The introduction was shown. It opens by itself only until then, later from About. */
+    /** The introduction was left with Skip, Get started or back. It opens by itself until then, later from About. */
     var introSeen: Boolean
         get() = prefs.getBoolean("intro_seen", false)
         set(value) { prefs.edit().putBoolean("intro_seen", value).commit() }
