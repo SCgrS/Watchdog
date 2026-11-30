@@ -43,6 +43,11 @@
             </intent-filter>
         </activity>
 
+        <!-- The introduction. Opened by the main screen only. -->
+        <activity
+            android:name=".IntroActivity"
+            android:exported="false" />
+
         <!-- Opens a settings page from a notification action and closes right away. Only the app itself can open it. -->
         <activity
             android:name=".SettingsOpenerActivity"

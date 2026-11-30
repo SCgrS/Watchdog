@@ -29,7 +29,7 @@ app watches the debugging settings and Install unknown apps.
 3. Open the file and install it. If the phone asks for permission to install from this source, allow it. Watchdog will
    remind you to turn this permission off again. If Google Play Protect warns about an unknown app, open the details and
    choose **Install anyway**. The warning appears because the app does not come from the Play Store.
-4. Open Watchdog and allow notifications.
+4. Open Watchdog. A short introduction explains what it watches and asks for notifications: Allow them.
 5. As the app suggests, choose **App info › Battery › Unrestricted**. Otherwise Samsung can put the app to sleep and
    reminders will not arrive.
 6. Turn Auto Blocker back on.
@@ -99,10 +99,16 @@ read, Auto Blocker being off is also reminded when the interval is over.
 The main screen puts the status first: A card that says how many settings are on, when the last check was, one
 colored row per setting (amber left on, green off, blue for Samsung's Auto Blocker, which cannot be read) and the
 **Check** button. Below are Settings (check interval with the next check, language, theme) and About (what the app is
-and is not, its version and the developer). Every row that can be tapped has a chevron on the right. Tapping a setting's
+and is not, its version and the developer, and the rows How Watchdog works, Share Watchdog and Rate on Google Play).
+Every row that can be tapped has a chevron on the right. Tapping a setting's
 row opens that setting, and for USB and wireless debugging the page scrolls straight to it. If the app is restricted in
 battery settings, or if Android may pause an app that is not opened for a long time, the main screen says so and opens
 the right settings page.
+
+### Introduction
+
+On first start a short introduction of three pages shows the settings Watchdog watches, what it does and does not do,
+and how it checks. Its last page asks for the notification permission. **About › How Watchdog works** opens it again.
 
 ### Language and theme
 

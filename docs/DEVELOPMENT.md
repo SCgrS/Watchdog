@@ -16,7 +16,8 @@ target SDK 37. The sources are in `app/src/main/java/com/cgrshn/watchdog`:
 
 | File | Contents |
 |---|---|
-| `MainActivity.kt` | The single screen: Status card with the Check button, Settings (interval, language, theme), About |
+| `MainActivity.kt` | The single screen: Status card with the Check button, Settings (interval, language, theme), About (with How Watchdog works, Share and Rate) |
+| `IntroActivity.kt` | The introduction: Three pages and the notification permission, on first start and from About |
 | `ChoiceDialog.kt` | The app's own choice window for the check interval, the language and the theme |
 | `Checker.kt` | One check: Reads the settings, makes the decision, applies the notification and the schedule |
 | `Decision.kt` | All decision rules, independent of Android (`State`, `Snapshot`, `Trigger`, `ReminderType`, `Delivery`, `Outcome`) |
@@ -59,7 +60,7 @@ In Git Bash, in the project folder:
   removing the app (its interval, language and battery setting would have to be set again).
 - For a release, the package is copied to `dist/` (ignored by Git) and attached to the GitHub release as `Watchdog.apk`.
   The README's download link points to `releases/latest/download/Watchdog.apk`, so the file name stays the same in every
-  release. The version is `versionName` (0.1.5) and `versionCode` (8) in `app/build.gradle.kts`. Every release raises
+  release. The version is `versionName` (0.1.6) and `versionCode` (9) in `app/build.gradle.kts`. Every release raises
   both: `versionCode` by one, `versionName` in its last digit. GitHub and Google Play share the numbers: Play accepts
   an upload only with a `versionCode` higher than every earlier upload.
 - Unit tests run only for the debug variant (`testDebugUnitTest`, the AGP 9 default).
@@ -138,11 +139,17 @@ The app is published on Google Play as well as on GitHub. The package name `com.
   tested by adding the `INTERNET` permission: The build stopped and no package was produced.
 - **Exported components:** `MainActivity` (the launcher), `BootReceiver` (only the boot, app update and clock change
   broadcasts, which only the system can send. Any other action is ignored) and `SettingChangeJob` (guarded by
-  `BIND_JOB_SERVICE`). `CheckReceiver` and `SettingsOpenerActivity` are not exported: Only the app's own pending intents
-  reach them, and those are immutable and name their component explicitly.
-- **Screen:** The main screen and the choice window ignore touches while another app's overlay covers them
-  (`filterTouchesWhenObscured`). This matters for the Check button, which moves the next check one interval later, and
-  for the interval choice, which makes all later reminders rarer.
+  `BIND_JOB_SERVICE`). `CheckReceiver`, `SettingsOpenerActivity` and `IntroActivity` are not exported: Only the app's
+  own pending intents and screens reach them, and the pending intents are immutable and name their component explicitly.
+- **Share and Rate:** Share hands a short text and the app's Play address to Android's share sheet (`ACTION_SEND` in a
+  chooser). The app the user picks sends it, Watchdog itself has no internet access. Rate opens
+  `market://details?id=com.cgrshn.watchdog` in the Play Store (`com.android.vending`), or the same page at
+  `play.google.com` in the browser if the Play Store is missing. Neither needs a permission or a `<queries>` entry. The
+  address carries the permanent Play package name, also in a test copy with a suffix. There is no in-app review prompt:
+  It would need Google's Play Core library, and the app has no runtime libraries.
+- **Screen:** The main screen, the introduction and the choice window ignore touches while another app's overlay covers
+  them (`filterTouchesWhenObscured`). This matters for the Check button, which moves the next check one interval later,
+  and for the interval choice, which makes all later reminders rarer.
 - **Notification:** The notification is private (`VISIBILITY_PRIVATE`) with a public version that shows only the app
   name and "You have a reminder". When the phone is set to hide sensitive content on the lock screen, the locked phone
   shows only that version. When it is set to show all content, Android shows the full text. An app cannot override this:
@@ -158,7 +165,8 @@ The app is published on Google Play as well as on GitHub. The package name `com.
   intents for phones whose Settings app has another package name. The intents carry only a package name (the app's
   own, or the one app shown on the Install unknown apps row) and a settings key.
 - **Data:** A few values in the private `SharedPreferences` file `store`: The check interval, the language, the theme,
-  the last and the next check time, whether the notification permission was asked and the pending Auto Blocker reminder.
+  the last and the next check time, whether the notification permission was asked, whether the introduction was seen
+  and the pending Auto Blocker reminder.
   Nothing is backed up to the cloud or moved to a new phone (`allowBackup="false"` and `res/xml/backup_rules.xml`). The
   manifest also sets `usesCleartextTraffic="false"` and an empty `taskAffinity`.
 - **Dependencies:** At run time only Android's own classes and the Kotlin standard library. JUnit 4.13.2 is used only
@@ -385,6 +393,18 @@ dark). The status card is the main element of the screen.
   options and a quiet Cancel. The chosen option has a green ring with a dot. It follows the row's selected state, which
   screen readers announce. Tapping the current option or Cancel only closes the window. The window is at most 420 dp
   wide, with 24 dp side margins on narrow screens.
+- **Introduction** (`IntroActivity`, the owner's request after the Testers Community feedback report, 2026-11-30): Three
+  pages shown one at a time. 1: The three watched settings in a card like the main screen's, with a line about Auto
+  Blocker on phones that have it. 2: It only reads, the user turns the setting off, it is not an antivirus app. 3: How
+  it checks, and the notification permission (the button turns into a green "Notifications are allowed" once
+  notifications can reach the user). Back, Next (Get started on the last page) and Skip, page dots, sideways swipe. The
+  back gesture goes one page back and closes the introduction on the first page (`OnBackInvokedCallback` from Android
+  13, `onBackPressed` on Android 12). It opens by itself while `Store.introSeen` is false, so also once after the update
+  that brought it, and counts as seen as soon as it opens. About › How Watchdog works opens it again. While it has not
+  been seen, the main screen does not ask for the notification permission itself: The introduction's last page does,
+  and the main screen asks after it only if the permission was still not asked. Page 1 must fit the screen without
+  scrolling on the Samsung test phone with its wider font: The badge is 72 dp and the setting rows are tight.
+- **About's second card:** How Watchdog works, Share Watchdog and Rate on Google Play, as rows like the Settings card.
 - The final visual check is done on a phone, not only in a browser or the emulator: Samsung's font is wider. In the
   drafts "Kablosuz hata ayıklama" and the next check fit on one line, on the phone they wrapped. The tiles therefore use
   15 sp names and tight paddings, the next check is short ("27 Kasım 10.45") and the interval's value sits on the name's
@@ -450,6 +470,13 @@ What was checked:
   mode, Settings › Theme › Light turned the screen and the status bar icons light at once, and Follow system turned it
   back. The notification shows only Show details, which points to `MainActivity`. On this phone the Auto Blocker tile
   appears, the Install unknown apps tile names the allowed app.
+
+- Introduction, Share and Rate (2026-11-30, 0.1.6): After the update the introduction opened by itself, in Turkish and
+  English, light and dark. Page 1 fits the screen with the Auto Blocker line. Next, the sideways swipe and the back key
+  move through the pages, back on page 1 closes it. With the notification permission revoked (`pm revoke`), page 3
+  showed the button, Android's permission question opened, and after allowing the line "Notifications are allowed"
+  appeared. Share opened the share sheet with the text and the Play address. Rate opened the Play Store, which showed
+  "Item not found": During the closed test the listing is visible only to testers, and the phone's account is not one.
 
 Not yet tested on the phone: Turning Install unknown apps off and the notification going away (the phone's settings were
 not changed during the test). The debugging notification turning into "Turn on Auto Blocker now" when the settings go

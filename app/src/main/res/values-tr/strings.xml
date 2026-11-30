@@ -52,6 +52,26 @@
     <string name="about_text">Watchdog bir antivirüs uygulaması değildir. Yalnızca resmî mağaza dışından uygulama yüklemek için açılan ayarların hâlâ açık olup olmadığını hatırlatır.\nAyarları açma kapatma yetkisi yoktur ve internete bağlanmaz.\nDenetimi seçtiğiniz aralıklarla kendiliğinden, uygulamayı açtığınızda ve Denetle düğmesine bastığınızda yapar.</string>
     <string name="version_line">Sürüm: %1$s</string>
     <string name="developer_label">Geliştirici:</string>
+    <string name="about_intro">Watchdog nasıl çalışır</string>
+    <string name="share">Watchdog\'u paylaş</string>
+    <string name="rate">Google Play\'de puan ver</string>
+    <string name="share_text">Watchdog, USB hata ayıklama, kablosuz hata ayıklama ya da bilinmeyen uygulama yükleme izni açık kalırsa hatırlatır. Yalnızca ayarları okur ve internete bağlanmaz.</string>
+
+    <!-- Introduction -->
+    <string name="intro_skip">Geç</string>
+    <string name="intro_back">Geri</string>
+    <string name="intro_next">İleri</string>
+    <string name="intro_start">Başla</string>
+    <string name="intro_page">Sayfa %1$d / %2$d</string>
+    <string name="intro_watch_title">Açık kalmaması gereken ayarlar</string>
+    <string name="intro_watch_text">Bu ayarlar resmî mağaza dışından uygulama yüklenmesine izin verir. Bir yükleme için açılır, kolayca unutulur. Watchdog açık kalanı size hatırlatır.</string>
+    <string name="intro_auto_blocker">Samsung telefonlarda Otomatik Engelleyici\'yi yeniden açmayı da hatırlatır.</string>
+    <string name="intro_read_title">Yalnızca okur, kararı siz verirsiniz</string>
+    <string name="intro_read_text">Watchdog bir ayarı açıp kapatamaz ve internete bağlanmaz. Bir ayar açıksa ana ekranda satırına dokunun: Ayar sayfası açılır, ayarı siz kapatırsınız.</string>
+    <string name="intro_read_note">Antivirüs uygulaması değildir. Uygulamaları ve dosyaları taramaz.</string>
+    <string name="intro_check_title">Kendiliğinden denetler</string>
+    <string name="intro_check_text">Watchdog seçtiğiniz aralıkta (başlangıçta haftada bir), uygulamayı açtığınızda ve Denetle\'ye bastığınızda denetler. Bir ayar açıksa bildirimle hatırlatır.</string>
+    <string name="intro_notifications_allowed">Bildirimlere izin verildi</string>
 
     <!-- Warnings -->
     <string name="notifications_off">Bildirimler kapalı. Hatırlatmalar görünmez.</string>

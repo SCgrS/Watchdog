@@ -325,5 +325,75 @@
                 android:textColorLink="@color/link"
                 android:textSize="15sp" />
         </LinearLayout>
+
+        <!-- The introduction again, sharing the app and rating it on Google Play. -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:id="@+id/intro_row"
+                style="@style/SettingRow">
+
+                <ImageView
+                    style="@style/SettingIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_help" />
+
+                <TextView
+                    style="@style/RowTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/about_intro" />
+
+                <ImageView
+                    style="@style/Chevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/share_row"
+                style="@style/SettingRow">
+
+                <ImageView
+                    style="@style/SettingIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_share" />
+
+                <TextView
+                    style="@style/RowTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/share" />
+
+                <ImageView
+                    style="@style/Chevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View style="@style/Divider" />
+
+            <LinearLayout
+                android:id="@+id/rate_row"
+                style="@style/SettingRow">
+
+                <ImageView
+                    style="@style/SettingIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_star" />
+
+                <TextView
+                    style="@style/RowTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/rate" />
+
+                <ImageView
+                    style="@style/Chevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

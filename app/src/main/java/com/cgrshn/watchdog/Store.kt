@@ -50,6 +50,11 @@ class Store(context: Context) {
         get() = prefs.getBoolean("notification_permission_asked", false)
         set(value) { prefs.edit().putBoolean("notification_permission_asked", value).commit() }
 
+    /** The introduction was shown. It opens by itself only until then, later from About. */
+    var introSeen: Boolean
+        get() = prefs.getBoolean("intro_seen", false)
+        set(value) { prefs.edit().putBoolean("intro_seen", value).commit() }
+
     /** The app's language. The default is English, independent of the phone's language. */
     var language: Language
         get() = Language.fromCode(prefs.getString("language", null))

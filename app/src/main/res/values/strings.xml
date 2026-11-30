@@ -62,6 +62,29 @@
     <string name="version_line">Version: %1$s</string>
     <!-- Followed by the developer's address as a link. -->
     <string name="developer_label">Developer:</string>
+    <!-- The rows under About: The introduction again, sharing the app and rating it. -->
+    <string name="about_intro">How Watchdog works</string>
+    <string name="share">Share Watchdog</string>
+    <string name="rate">Rate on Google Play</string>
+    <!-- The text that goes with the store link when the app is shared. -->
+    <string name="share_text">Watchdog reminds you when USB debugging, wireless debugging or installing unknown apps is left on. It only reads settings and does not connect to the internet.</string>
+
+    <!-- Introduction -->
+    <string name="intro_skip">Skip</string>
+    <string name="intro_back">Back</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_start">Get started</string>
+    <!-- Read by screen readers on the page dots. -->
+    <string name="intro_page">Page %1$d of %2$d</string>
+    <string name="intro_watch_title">Do not leave these on</string>
+    <string name="intro_watch_text">These settings let apps onto your phone from outside the official store. Turned on for one install, they are easily forgotten. Watchdog reminds you when one is left on.</string>
+    <string name="intro_auto_blocker">On Samsung phones it also reminds you to turn Auto Blocker back on.</string>
+    <string name="intro_read_title">It only reads, you decide</string>
+    <string name="intro_read_text">Watchdog cannot turn a setting on or off and does not connect to the internet. When a setting is on, tap its row on the main screen: Its settings page opens and you turn it off yourself.</string>
+    <string name="intro_read_note">It is not an antivirus app. It does not scan apps or files.</string>
+    <string name="intro_check_title">Checks on its own</string>
+    <string name="intro_check_text">Watchdog checks at the interval you choose (every week at first), when you open it and when you tap Check. If a setting is on, a notification reminds you.</string>
+    <string name="intro_notifications_allowed">Notifications are allowed</string>
 
     <!-- Warnings -->
     <string name="notifications_off">Notifications are off. Reminders will not appear.</string>

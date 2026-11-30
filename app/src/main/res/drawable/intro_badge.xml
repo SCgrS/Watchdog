@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The large square on the introduction pages, in the logo's vermilion, rounded like the logo (a quarter of its side). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/icon_background" />
+    <corners android:radius="18dp" />
+</shape>

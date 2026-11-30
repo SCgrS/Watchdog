@@ -3,11 +3,14 @@ package com.cgrshn.watchdog
 import android.Manifest
 import android.app.Activity
 import android.app.ActivityManager
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.database.ContentObserver
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -28,8 +31,8 @@ import android.widget.Toast
 import kotlin.math.roundToInt
 
 /**
- * The single screen: The status card (summary, one tile per setting, Check), Settings (check interval, language, theme)
- * and About. Tapping a setting's tile opens that setting.
+ * The single screen: The status card (summary, one tile per setting, Check), Settings (check interval, language, theme),
+ * About, and the rows that open the introduction, share the app and rate it. Tapping a setting's tile opens that setting.
  */
 class MainActivity : Activity() {
     private lateinit var store: Store
@@ -70,13 +73,21 @@ class MainActivity : Activity() {
         find<View>(R.id.language_row).setOnClickListener { chooseLanguage() }
         find<View>(R.id.theme_row).setOnClickListener { chooseTheme() }
         find<Button>(R.id.notification_button).setOnClickListener { requestNotificationPermission(userAsked = true) }
+        find<View>(R.id.intro_row).setOnClickListener { openIntro() }
+        find<View>(R.id.share_row).setOnClickListener { share() }
+        find<View>(R.id.rate_row).setOnClickListener { rate() }
+
+        // The introduction opens by itself once, on the first start and after the update that brought it.
+        if (savedInstanceState == null && !store.introSeen) openIntro()
     }
 
     override fun onResume() {
         super.onResume()
         for (uri in SettingsReader.uris) contentResolver.registerContentObserver(uri, false, observer)
         refresh()
-        requestNotificationPermission(userAsked = false)
+        // While the introduction has not been seen, it asks for the permission on its last page. The screen asks only
+        // after it, if the permission was still not asked.
+        if (store.introSeen) requestNotificationPermission(userAsked = false)
     }
 
     override fun onPause() {
@@ -282,6 +293,33 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun openIntro() {
+        startActivity(Intent(this, IntroActivity::class.java))
+    }
+
+    /**
+     * Shares a short text and the app's Google Play address through Android's share sheet. The app itself sends
+     * nothing: The app the user picks does.
+     */
+    private fun share() {
+        val text = getString(R.string.share_text) + "\n" + STORE_URL
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+        start(Intent.createChooser(send, getString(R.string.share)))
+    }
+
+    /** Opens the app's page in the Play Store, or in the browser if the Play Store is missing. */
+    private fun rate() {
+        val market = Intent(Intent.ACTION_VIEW, Uri.parse(MARKET_URL)).setPackage(PLAY_STORE_PACKAGE)
+        if (!start(market)) start(Intent(Intent.ACTION_VIEW, Uri.parse(STORE_URL)))
+    }
+
+    private fun start(intent: Intent): Boolean = try {
+        startActivity(intent)
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
+    }
+
     private fun showWarnings() {
         find<View>(R.id.notification_warning).visibility = if (Notifier.canReach(this)) View.GONE else View.VISIBLE
 
@@ -417,5 +455,9 @@ class MainActivity : Activity() {
         const val ROW_AUTO_BLOCKER = "auto_blocker"
         const val DEVELOPER_TEXT = "x.com/CgrShn"
         const val DEVELOPER_URL = "https://x.com/CgrShn"
+        // The Play package name is permanent. It is written out, so a test copy with a suffix opens the real page.
+        const val STORE_URL = "https://play.google.com/store/apps/details?id=com.cgrshn.watchdog"
+        const val MARKET_URL = "market://details?id=com.cgrshn.watchdog"
+        const val PLAY_STORE_PACKAGE = "com.android.vending"
     }
 }

@@ -1,0 +1,1 @@
+A short introduction on first start: What Watchdog watches, what it does and does not do, and the notification permission. New rows under About: How Watchdog works, Share Watchdog and Rate on Google Play.

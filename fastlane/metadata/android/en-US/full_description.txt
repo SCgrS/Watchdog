@@ -1,28 +1,39 @@
-Watchdog reminds you of debugging settings and app install permissions you left on, and of Samsung's Auto Blocker you turned off.
+Watchdog reminds you of USB debugging, wireless debugging (ADB over Wi-Fi) and app install permissions you left on, and of Samsung's Auto Blocker you turned off.
 
-Turning on USB debugging or wireless debugging, or allowing an app to install unknown apps, takes a moment. Turning it off afterwards is easy to forget, and the phone stays open for days. Watchdog checks these settings at the interval you choose (weekly by default) and reminds you with a notification while one is still on. Tapping the notification opens the app, and tapping a setting opens its page in Settings. You turn the setting off yourself: Watchdog cannot change any setting.
+Turning on USB debugging or wireless debugging in Developer options, or allowing an app to install unknown apps, takes a moment. Turning it off afterwards is easy to forget, and the phone stays open for days. Watchdog checks these settings at the interval you choose (weekly by default) and reminds you with a notification while one is still on. Tapping the notification opens the app, and tapping a setting opens its page in Settings. You turn the setting off yourself: Watchdog cannot change any setting.
+
+Who it is for
+• Developers and testers who connect their phone to a computer with ADB.
+• Anyone who once turned on Developer options and is not sure what is still on.
+• Anyone who let a browser, file manager or messaging app install apps and wants a reminder to take the permission back.
 
 What it watches
-• USB debugging
-• Wireless debugging
-• Install unknown apps: The apps that are still allowed, by name
+• USB debugging (Developer options)
+• Wireless debugging (Developer options)
+• Install unknown apps, once called Unknown sources: The apps that are still allowed, by name
 • Auto Blocker on Samsung phones (One UI 6 and later)
 
 How it works
+• A short introduction on first start shows what Watchdog watches, what it does and does not do, and asks for the notification permission. It can be opened again from About.
 • Checks at the interval you choose, from every hour to every week.
 • While a setting is on, the reminder comes back at every interval.
 • The notification goes away as soon as you turn the setting off (for Install unknown apps, when you come back to Watchdog).
 • The Check button looks at the settings right away.
 • Tapping a row opens the setting, scrolled into view in Developer options.
 • Android does not let apps read Auto Blocker's status. So on Samsung phones, as soon as you turn the settings off, a one-time reminder asks you to turn Auto Blocker back on.
-• English and Turkish, chosen in the app.
+• English and Turkish, chosen in the app. Light, dark or system theme.
 
-Reads only
+Reads only, private by design
 • No permission to change settings, no accessibility service, no device admin, no root.
 • No internet permission: Nothing leaves your phone.
 • Only two permissions: Notifications, and setting up the next check again after a restart.
-• No ads, no analytics, no account.
+• No ads, no analytics, no tracking, no account.
 • Nothing runs in the background all the time. The system wakes the app for a moment at check time.
+• It is not an antivirus app and does not scan your apps or files.
+
+Requirements
+• Android 12 or later.
+• Auto Blocker exists only on Samsung phones with One UI 6 or later. On other phones Watchdog watches the debugging settings and Install unknown apps.
 
 Open source
 Watchdog is free software under the AGPL-3.0 license. The source code is on GitHub: https://github.com/SCgrS/Watchdog

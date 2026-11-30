@@ -1,28 +1,39 @@
-Watchdog, açık unuttuğunuz hata ayıklama ayarlarını ve uygulama yükleme izinlerini, Samsung telefonlarda kapattığınız Otomatik Engelleyici'yi hatırlatır.
+Watchdog, açık unuttuğunuz USB hata ayıklamayı, kablosuz hata ayıklamayı (Wi-Fi üzerinden ADB) ve uygulama yükleme izinlerini, Samsung telefonlarda kapattığınız Otomatik Engelleyici'yi hatırlatır.
 
-Bir iş için USB hata ayıklamayı ya da kablosuz hata ayıklamayı açmak, bir uygulamaya bilinmeyen uygulama yükleme izni vermek bir anlık iştir. İş bitince kapatmak çoğu zaman unutulur ve telefon günlerce açık kalır. Watchdog seçtiğiniz aralıkta (varsayılan haftada bir) bu ayarlara bakar, açık kalan varsa bildirimle hatırlatır. Bildirime dokununca uygulama açılır, bir ayara dokununca Ayarlar'daki sayfası açılır. Ayarı kapatmayı siz yaparsınız: Watchdog hiçbir ayarı değiştiremez.
+Bir iş için Geliştirici seçenekleri'nde USB hata ayıklamayı ya da kablosuz hata ayıklamayı açmak, bir uygulamaya bilinmeyen uygulama yükleme izni vermek bir anlık iştir. İş bitince kapatmak çoğu zaman unutulur ve telefon günlerce açık kalır. Watchdog seçtiğiniz aralıkta (varsayılan haftada bir) bu ayarlara bakar, açık kalan varsa bildirimle hatırlatır. Bildirime dokununca uygulama açılır, bir ayara dokununca Ayarlar'daki sayfası açılır. Ayarı kapatmayı siz yaparsınız: Watchdog hiçbir ayarı değiştiremez.
+
+Kimler için
+• Telefonunu bilgisayara ADB ile bağlayan geliştiriciler ve test yapanlar.
+• Bir kez Geliştirici seçenekleri'ni açmış, neyin hâlâ açık olduğundan emin olmayanlar.
+• Tarayıcıya, dosya yöneticisine ya da mesajlaşma uygulamasına uygulama yükleme izni vermiş, izni geri almayı unutmak istemeyenler.
 
 Neye bakar
-• USB hata ayıklama
-• Kablosuz hata ayıklama
-• Bilinmeyen uygulamaları yükle: İzni hâlâ açık olan uygulamalar, adlarıyla
+• USB hata ayıklama (Geliştirici seçenekleri)
+• Kablosuz hata ayıklama (Geliştirici seçenekleri)
+• Bilinmeyen uygulamaları yükle, eski adıyla Bilinmeyen kaynaklar: İzni hâlâ açık olan uygulamalar, adlarıyla
 • Samsung telefonlarda Otomatik Engelleyici (One UI 6 ve sonrası)
 
 Nasıl çalışır
+• İlk açılışta kısa bir tanıtım Watchdog'un neye baktığını, ne yapıp ne yapmadığını gösterir ve bildirim izni ister. Tanıtım Hakkında bölümünden yeniden açılabilir.
 • Seçtiğiniz aralıkta bakar: Saatte birden haftada bire dek.
 • Ayar açık kaldıkça hatırlatma her aralıkta yeniden gelir.
 • Ayarı kapatınca bildirim hemen kalkar (bilinmeyen uygulama izninde Watchdog'a dönünce).
 • Denetle düğmesi ayarlara o an bakar.
 • Bir satıra dokununca ayar açılır, Geliştirici seçenekleri'nde doğrudan o ayara gelinir.
 • Android uygulamaların Otomatik Engelleyici'nin durumunu okumasına izin vermez. Bu yüzden Samsung telefonlarda ayarları kapatır kapatmaz Otomatik Engelleyici'yi yeniden açmanız için bir kez hatırlatılır.
-• Türkçe ve İngilizce, dil uygulamanın içinden seçilir.
+• Türkçe ve İngilizce, dil uygulamanın içinden seçilir. Açık, koyu ya da sistemi izleyen tema.
 
-Yalnız okur
+Yalnız okur, gizliliğinize dokunmaz
 • Ayar değiştirme izni, erişilebilirlik hizmeti, cihaz yöneticisi ve root yok.
 • İnternet izni yok: Telefonunuzdan hiçbir şey dışarı çıkmaz.
 • Yalnız iki izin: Bildirimler ve telefon yeniden başlayınca sonraki denetimi yeniden kurmak.
-• Reklam, analiz ve hesap yok.
+• Reklam, analiz, izleme ve hesap yok.
 • Arka planda sürekli çalışan bir şey yok. Sistem uygulamayı denetim anında kısa bir süre uyandırır.
+• Antivirüs uygulaması değildir, uygulamalarınızı ve dosyalarınızı taramaz.
+
+Gereksinimler
+• Android 12 ya da sonrası.
+• Otomatik Engelleyici yalnız One UI 6 ve sonrası olan Samsung telefonlarda vardır. Öbür telefonlarda Watchdog hata ayıklama ayarlarına ve bilinmeyen uygulama iznine bakar.
 
 Açık kaynak
 Watchdog, AGPL-3.0 lisanslı özgür bir yazılımdır. Kaynak kodu GitHub'da: https://github.com/SCgrS/Watchdog

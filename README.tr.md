@@ -28,7 +28,7 @@ telefonlarda uygulama hata ayıklama ayarlarını ve bilinmeyen uygulama yüklem
 3. Dosyayı açıp kurun. Telefon bu kaynaktan kurulum için izin isterse verin. Bu izni yeniden kapatmanızı Watchdog
    hatırlatır. Google Play Protect bilinmeyen uygulama uyarısı verirse ayrıntıları açıp **Yine de yükle**'yi seçin.
    Uyarı, uygulama Play Store'dan gelmediği için çıkar.
-4. Watchdog'u açın ve bildirimlere izin verin.
+4. Watchdog'u açın. Kısa bir tanıtım neye baktığını anlatır ve bildirim izni ister: İzin verin.
 5. Uygulamanın önerdiği gibi **Uygulama bilgileri › Pil › Kısıtlanmamış**'ı seçin. Yoksa Samsung uygulamayı uyutabilir ve
    hatırlatmalar gelmez.
 6. Otomatik Engelleyici'yi yeniden açın.
@@ -96,10 +96,16 @@ okunabilen telefonlarda kapalı Otomatik Engelleyici aralık dolunca ayrıca hat
 Ana ekranda önce durum gelir: Kaç ayarın açık olduğunu ve son denetimin ne zaman yapıldığını söyleyen bir kart, her
 ayar için renkli bir satır (açık kalan turuncu, kapalı yeşil, durumu okunamayan Otomatik Engelleyici mavi) ve
 **Denetle** düğmesi. Altında Ayarlar (sonraki denetimle birlikte denetim aralığı, dil, tema) ve Hakkında (uygulamanın ne
-olduğu ve ne olmadığı, sürümü ve geliştiricisi) bölümleri vardır. Dokunulabilen her satırın sağında ok vardır. Bir
+olduğu ve ne olmadığı, sürümü ve geliştiricisi, Watchdog nasıl çalışır, Watchdog'u paylaş ve Google Play'de puan ver
+satırları) bölümleri vardır. Dokunulabilen her satırın sağında ok vardır. Bir
 ayarın satırına dokununca o ayar açılır, USB ve kablosuz hata ayıklamada sayfa doğrudan o ayara kayar. Pil ayarında
 uygulama kısıtlanmışsa ya da Android uzun süre açılmayan uygulamayı duraklatabilecekse ana ekran bunu söyler ve ilgili
 ayar sayfasını açar.
+
+### Tanıtım
+
+İlk açılışta üç sayfalık kısa bir tanıtım Watchdog'un baktığı ayarları, ne yapıp ne yapmadığını ve nasıl denetlediğini
+gösterir. Son sayfası bildirim izni ister. **Hakkında › Watchdog nasıl çalışır** tanıtımı yeniden açar.
 
 ### Dil ve tema
 

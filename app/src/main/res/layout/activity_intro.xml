@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The introduction: Three pages shown one at a time (what is watched, what the app does and does not do, how it checks
+    and the notification permission), the page dots, and Back and Next at the bottom. Skip at the top right. The pages
+    can also be swiped.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/intro_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:filterTouchesWhenObscured="true"
+    android:orientation="vertical">
+
+    <!-- Skip: Closes the introduction from any page. -->
+    <TextView
+        android:id="@+id/intro_skip"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/text_button_background"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:minWidth="64dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/intro_skip"
+        android:textColor="@color/text_secondary"
+        android:textSize="15sp" />
+
+    <ScrollView
+        android:id="@+id/intro_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <FrameLayout
+            android:id="@+id/intro_pages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp">
+
+            <!-- Page 1: The settings Watchdog watches. -->
+            <LinearLayout
+                android:id="@+id/intro_page_1"
+                android:accessibilityPaneTitle="@string/intro_watch_title"
+                style="@style/IntroPage">
+
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_logo" />
+
+                <TextView
+                    style="@style/IntroTitle"
+                    android:text="@string/intro_watch_title" />
+
+                <TextView
+                    style="@style/IntroText"
+                    android:text="@string/intro_watch_text" />
+
+                <LinearLayout
+                    style="@style/Card"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout style="@style/IntroSetting">
+
+                        <FrameLayout style="@style/IntroSettingBadge">
+
+                            <ImageView
+                                style="@style/IntroSettingIcon"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_usb" />
+                        </FrameLayout>
+
+                        <LinearLayout style="@style/IntroSettingTexts">
+
+                            <TextView
+                                style="@style/RowTitle"
+                                android:text="@string/usb_debugging" />
+
+                            <TextView
+                                style="@style/RowSubtitle"
+                                android:text="@string/location_developer_options" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        style="@style/Divider"
+                        android:layout_marginStart="68dp" />
+
+                    <LinearLayout style="@style/IntroSetting">
+
+                        <FrameLayout style="@style/IntroSettingBadge">
+
+                            <ImageView
+                                style="@style/IntroSettingIcon"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_wifi" />
+                        </FrameLayout>
+
+                        <LinearLayout style="@style/IntroSettingTexts">
+
+                            <TextView
+                                style="@style/RowTitle"
+                                android:text="@string/wireless_debugging" />
+
+                            <TextView
+                                style="@style/RowSubtitle"
+                                android:text="@string/location_developer_options" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        style="@style/Divider"
+                        android:layout_marginStart="68dp" />
+
+                    <LinearLayout style="@style/IntroSetting">
+
+                        <FrameLayout style="@style/IntroSettingBadge">
+
+                            <ImageView
+                                style="@style/IntroSettingIcon"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_install" />
+                        </FrameLayout>
+
+                        <LinearLayout style="@style/IntroSettingTexts">
+
+                            <TextView
+                                style="@style/RowTitle"
+                                android:text="@string/unknown_apps" />
+
+                            <TextView
+                                style="@style/RowSubtitle"
+                                android:text="@string/location_special_access" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Only on phones that have Auto Blocker (Samsung). -->
+                <TextView
+                    android:id="@+id/intro_auto_blocker"
+                    style="@style/IntroNote"
+                    android:text="@string/intro_auto_blocker"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Page 2: It only reads. The user turns the setting off. -->
+            <LinearLayout
+                android:id="@+id/intro_page_2"
+                android:accessibilityPaneTitle="@string/intro_read_title"
+                style="@style/IntroPage"
+                android:visibility="gone">
+
+                <FrameLayout style="@style/IntroBadge">
+
+                    <ImageView
+                        style="@style/IntroBadgeIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_visibility" />
+                </FrameLayout>
+
+                <TextView
+                    style="@style/IntroTitle"
+                    android:text="@string/intro_read_title" />
+
+                <TextView
+                    style="@style/IntroText"
+                    android:text="@string/intro_read_text" />
+
+                <TextView
+                    style="@style/IntroNote"
+                    android:text="@string/intro_read_note" />
+            </LinearLayout>
+
+            <!-- Page 3: How it checks, and the notification permission. -->
+            <LinearLayout
+                android:id="@+id/intro_page_3"
+                android:accessibilityPaneTitle="@string/intro_check_title"
+                style="@style/IntroPage"
+                android:visibility="gone">
+
+                <FrameLayout style="@style/IntroBadge">
+
+                    <ImageView
+                        style="@style/IntroBadgeIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_notifications" />
+                </FrameLayout>
+
+                <TextView
+                    style="@style/IntroTitle"
+                    android:text="@string/intro_check_title" />
+
+                <TextView
+                    style="@style/IntroText"
+                    android:text="@string/intro_check_text" />
+
+                <Button
+                    android:id="@+id/intro_allow"
+                    style="@style/ButtonOutline"
+                    android:layout_marginTop="28dp"
+                    android:text="@string/allow_notifications" />
+
+                <!-- Shown instead of the button once notifications can reach the user. -->
+                <TextView
+                    android:id="@+id/intro_allowed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:drawableStart="@drawable/ic_check"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/safe_text"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:text="@string/intro_notifications_allowed"
+                    android:textColor="@color/safe_text"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Page dots, added in code. Screen readers read "Page 1 of 3". -->
+    <LinearLayout
+        android:id="@+id/intro_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="20dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <Button
+            android:id="@+id/intro_back"
+            style="@style/ButtonQuiet"
+            android:layout_width="0dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:text="@string/intro_back" />
+
+        <Button
+            android:id="@+id/intro_next"
+            style="@style/ButtonBrand"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/intro_next" />
+    </LinearLayout>
+</LinearLayout>

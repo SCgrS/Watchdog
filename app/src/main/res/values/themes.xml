@@ -120,4 +120,105 @@
         <item name="android:background">@drawable/button_secondary</item>
         <item name="android:textColor">@color/text</item>
     </style>
+
+    <!-- Neutral outlined button: Allow notifications in the introduction. -->
+    <style name="ButtonOutline" parent="ButtonBrand">
+        <item name="android:background">@drawable/button_outline</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <!-- Quiet button without a border: Back in the introduction. -->
+    <style name="ButtonQuiet" parent="ButtonBrand">
+        <item name="android:background">@drawable/text_button_background</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- The introduction (IntroActivity). -->
+    <style name="IntroPage">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="IntroBadge">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:background">@drawable/intro_badge</item>
+    </style>
+
+    <style name="IntroBadgeIcon">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/on_brand</item>
+    </style>
+
+    <style name="IntroTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="IntroText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="IntroNote">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- A watched setting on the first page: Icon on a neutral square, name and where it lives. -->
+    <style name="IntroSetting">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">9dp</item>
+    </style>
+
+    <style name="IntroSettingBadge">
+        <item name="android:layout_width">36dp</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:background">@drawable/intro_setting_badge</item>
+    </style>
+
+    <style name="IntroSettingIcon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/text_secondary</item>
+    </style>
+
+    <style name="IntroSettingTexts">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
 </resources>
