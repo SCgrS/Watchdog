@@ -21,7 +21,7 @@ Nasıl çalışır
 • Denetle düğmesi ayarlara o an bakar.
 • Bir satıra dokununca ayar açılır, Geliştirici seçenekleri'nde doğrudan o ayara gelinir.
 • Android uygulamaların Otomatik Engelleyici'nin durumunu okumasına izin vermez. Bu yüzden Samsung telefonlarda ayarları kapatır kapatmaz Otomatik Engelleyici'yi yeniden açmanız için bir kez hatırlatılır.
-• Türkçe ve İngilizce, dil uygulamanın içinden seçilir. Açık, koyu ya da sistemi izleyen tema.
+• Türkçe ve İngilizce: Telefonun dilinde açılır, dil uygulamanın içinden de değiştirilebilir. Açık, koyu ya da sistemi izleyen tema.
 
 Yalnız okur, gizliliğinize dokunmaz
 • Ayar değiştirme yetkisi, erişilebilirlik hizmeti, cihaz yöneticisi ve root yok.

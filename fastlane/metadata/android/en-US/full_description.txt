@@ -21,7 +21,7 @@ How it works
 • The Check button looks at the settings right away.
 • Tapping a row opens the setting, scrolled into view in Developer options.
 • Android does not let apps read Auto Blocker's status. So on Samsung phones, as soon as you turn the settings off, a one-time reminder asks you to turn Auto Blocker back on.
-• English and Turkish, chosen in the app. Light, dark or system theme.
+• English and Turkish: Opens in the phone's language, and can be changed in the app. Light, dark or system theme.
 
 Reads only, private by design
 • No permission to change settings, no accessibility service, no device admin, no root.
