@@ -76,7 +76,7 @@
     <string name="step_notifications_todo">İzin verin</string>
     <string name="step_notifications_done">İzin verildi</string>
     <string name="step_battery">Pil</string>
-    <string name="step_battery_todo">Pil › Kısıtlanmamış\'ı seçin</string>
+    <string name="step_battery_todo">Kısıtlanmamış\'ı seçin</string>
     <string name="step_battery_done">Kısıtlanmamış</string>
     <string name="step_unused">Kullanılmayan uygulamayı yönet</string>
     <string name="step_unused_todo">Anahtarı kapatın</string>
@@ -86,7 +86,7 @@
     <string name="notifications_off">Bildirimler kapalı. Hatırlatmalar görünmez.</string>
     <string name="allow_notifications">Bildirimlere izin ver</string>
     <string name="background_restricted">Pil ayarında uygulama kısıtlanmış. Denetimler yapılmayabilir.</string>
-    <string name="can_sleep">Samsung kullanılmayan uygulamaları uyutabilir. O zaman hatırlatmalar gelmez. Uygulama bilgisinde Pil bölümünden Kısıtlanmamış\'ı seçin.</string>
+    <string name="can_sleep">Samsung kullanılmayan uygulamaları uyutabilir. O zaman hatırlatmalar gelmez. Pil ayarını açıp Kısıtlanmamış\'ı seçin.</string>
     <string name="open_battery_settings">Pil ayarını aç</string>
     <string name="can_be_paused">Uygulamayı uzun süre açmazsanız Android onu duraklatabilir. O zaman denetimler durur. Uygulama bilgisinde Kullanılmayan uygulamayı yönet bölümündeki anahtarı kapatın.</string>
     <string name="open_pause_settings">Duraklatma ayarını aç</string>

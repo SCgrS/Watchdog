@@ -257,7 +257,11 @@ app's notification settings, the app's own battery page (Unrestricted, Optimized
 unused" page (`ACTION_AUTO_REVOKE_PERMISSIONS`), each with App info as the fallback. The battery page has no public
 action: `android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL` with the app's `package:` address is the one the Settings
 app declares for App info's Battery row (the owner's report, 2026-11-30: The battery step opened App info, not the
-battery setting).
+battery setting). On the owner's Galaxy S21 FE (One UI 8, Android 16) it opens the app's Battery page, which shows
+"Allow background usage" with a switch. Tapping the row (not the switch) opens Unrestricted, Optimized and Restricted.
+That inner page is a fragment of the Settings app with no action of its own, so it cannot be opened directly. The step
+therefore only says "Choose Unrestricted", which holds on that page, on older Androids (where the Battery page lists the
+three choices itself) and in App info.
 
 ## Decision logic
 
@@ -391,9 +395,12 @@ dark). The status card is the main element of the screen.
   rows uses it too: The card is a `TileColumn` and each row has `android:tag="equal"` (dividers are not tagged).
 - **Landscape:** `layout-land/` has its own `activity_main.xml` and `activity_intro.xml` with the same views and ids (the
   owner's report, 2026-11-30: In landscape the introduction's bars left little room for the page). The main screen puts
-  the status card on the left and Settings and About on the right. The introduction gives each page two columns, lets
-  the language and Skip scroll away with the page and puts Back, the page dots and Next in one row. The landscape files
-  were made from the portrait ones: A change to one usually needs the same change in the other.
+  the warnings and the status card on the left and Settings and About on the right (a fresh install shows two warnings,
+  full width they filled the screen). The introduction is arranged like Android's own setup screens: On each page the
+  icon beside the title and the text on the left, the card on the right (a little wider, so "Kullanılmayan uygulamayı
+  yönet" stays on one line and the equal steps keep their one-line height), and the language, Skip, the page dots, Back
+  and Next in one row at the bottom. On the S21 FE all three pages fit without scrolling in both languages. The
+  landscape files were made from the portrait ones: A change to one usually needs the same change in the other.
 - The Check button sits 12 dp from the card's edges, so the corners nest (28 dp card, 16 dp button).
 - **Links:** Only the developer's address is a link (`URLSpan`, underlined, `@color/link`). It opens in the browser.
 - Since Android 15 the screen is drawn edge to edge. Scrolled content is cut below the status bar and the last row ends

@@ -90,7 +90,7 @@
     <string name="step_notifications_todo">Allow them</string>
     <string name="step_notifications_done">Allowed</string>
     <string name="step_battery">Battery</string>
-    <string name="step_battery_todo">Choose Battery › Unrestricted</string>
+    <string name="step_battery_todo">Choose Unrestricted</string>
     <string name="step_battery_done">Unrestricted</string>
     <string name="step_unused">Manage app if unused</string>
     <string name="step_unused_todo">Turn the switch off</string>
@@ -100,7 +100,7 @@
     <string name="notifications_off">Notifications are off. Reminders will not appear.</string>
     <string name="allow_notifications">Allow notifications</string>
     <string name="background_restricted">The app is restricted in battery settings. Checks may not run.</string>
-    <string name="can_sleep">Samsung can put unused apps to sleep. If that happens, reminders will not arrive. In App info, open Battery and choose Unrestricted.</string>
+    <string name="can_sleep">Samsung can put unused apps to sleep. If that happens, reminders will not arrive. Open battery settings and choose Unrestricted.</string>
     <string name="open_battery_settings">Open battery settings</string>
     <string name="can_be_paused">If you do not open the app for a long time, Android can pause it, which stops the checks. In App info, turn off Manage app if unused.</string>
     <string name="open_pause_settings">Open unused app settings</string>
