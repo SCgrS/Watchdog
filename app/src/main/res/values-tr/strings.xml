@@ -67,7 +67,7 @@
     <string name="intro_watch_text">Bu ayarlar resmî mağaza dışından uygulama yüklenmesine izin verir. Bir yükleme için açılır, kolayca unutulur. Watchdog açık kalanı size hatırlatır.</string>
     <string name="intro_auto_blocker">Samsung telefonlarda Otomatik Engelleyici\'yi yeniden açmayı da hatırlatır.</string>
     <string name="intro_read_title">Yalnızca okur, kararı siz verirsiniz</string>
-    <string name="intro_read_text">Watchdog bir ayarı açıp kapatamaz ve internete bağlanmaz. Bir ayar açıksa ana ekranda satırına dokunun: Ayar sayfası açılır, ayarı siz kapatırsınız.</string>
+    <string name="intro_read_text">Watchdog\'un ayarları değiştirme yetkisi yoktur, internete de bağlanmaz. Bir ayar açıksa ana ekranda satırına dokunun: Ayar sayfası açılır, ayarı siz kapatırsınız.</string>
     <string name="intro_read_note">Antivirüs uygulaması değildir. Uygulamaları ve dosyaları taramaz.</string>
     <string name="intro_check_title">Kendiliğinden denetler</string>
     <string name="intro_check_text">Watchdog seçtiğiniz aralıkta (başlangıçta haftada bir), uygulamayı açtığınızda ve Denetle\'ye bastığınızda denetler. Bir ayar açıksa bildirimle hatırlatır.</string>

@@ -1,6 +1,6 @@
 Watchdog, açık unuttuğunuz USB hata ayıklamayı, kablosuz hata ayıklamayı (Wi-Fi üzerinden ADB) ve uygulama yükleme izinlerini, Samsung telefonlarda kapattığınız Otomatik Engelleyici'yi hatırlatır.
 
-Bir iş için Geliştirici seçenekleri'nde USB hata ayıklamayı ya da kablosuz hata ayıklamayı açmak, bir uygulamaya bilinmeyen uygulama yükleme izni vermek bir anlık iştir. İş bitince kapatmak çoğu zaman unutulur ve telefon günlerce açık kalır. Watchdog seçtiğiniz aralıkta (varsayılan haftada bir) bu ayarlara bakar, açık kalan varsa bildirimle hatırlatır. Bildirime dokununca uygulama açılır, bir ayara dokununca Ayarlar'daki sayfası açılır. Ayarı kapatmayı siz yaparsınız: Watchdog hiçbir ayarı değiştiremez.
+Bir iş için Geliştirici seçenekleri'nde USB hata ayıklamayı ya da kablosuz hata ayıklamayı açmak, bir uygulamaya bilinmeyen uygulama yükleme izni vermek bir anlık iştir. İş bitince kapatmak çoğu zaman unutulur ve telefon günlerce açık kalır. Watchdog seçtiğiniz aralıkta (varsayılan haftada bir) bu ayarlara bakar, açık kalan varsa bildirimle hatırlatır. Bildirime dokununca uygulama açılır, bir ayara dokununca Ayarlar'daki sayfası açılır. Ayarı kapatmayı siz yaparsınız: Watchdog'un hiçbir ayarı değiştirme yetkisi yoktur.
 
 Kimler için
 • Telefonunu bilgisayara ADB ile bağlayan geliştiriciler ve test yapanlar.
@@ -24,7 +24,7 @@ Nasıl çalışır
 • Türkçe ve İngilizce, dil uygulamanın içinden seçilir. Açık, koyu ya da sistemi izleyen tema.
 
 Yalnız okur, gizliliğinize dokunmaz
-• Ayar değiştirme izni, erişilebilirlik hizmeti, cihaz yöneticisi ve root yok.
+• Ayar değiştirme yetkisi, erişilebilirlik hizmeti, cihaz yöneticisi ve root yok.
 • İnternet izni yok: Telefonunuzdan hiçbir şey dışarı çıkmaz.
 • Yalnız iki izin: Bildirimler ve telefon yeniden başlayınca sonraki denetimi yeniden kurmak.
 • Reklam, analiz, izleme ve hesap yok.

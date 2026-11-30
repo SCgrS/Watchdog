@@ -395,20 +395,21 @@ dark). The status card is the main element of the screen.
   wide, with 24 dp side margins on narrow screens.
 - **Introduction** (`IntroActivity`, the owner's request after the Testers Community feedback report, 2026-11-30): Three
   pages shown one at a time. 1: The three watched settings in a card like the main screen's, with a line about Auto
-  Blocker on phones that have it. 2: It only reads, the user turns the setting off, it is not an antivirus app. 3: How
-  it checks, and the notification permission (the button turns into a green "Notifications are allowed" once
-  notifications can reach the user). Back, Next (Get started on the last page) and Skip, page dots, sideways swipe.
-  The language at the top left (the owner's request, 2026-11-30): A new install opens in English, so the language can
-  be chosen before reading. It opens the same choice window as Settings › Language and rebuilds the introduction on the
-  same page. The main screen below remembers the language it was built in and rebuilds itself when it comes back. The
-  back gesture goes one page back and closes the introduction on the first page (`OnBackInvokedCallback` from Android
-  13, `onBackPressed` on Android 12). It opens by itself while `Store.introSeen` is false, so also once after the update
-  that brought it. It counts as seen only when the user leaves it with Skip, Get started or back on the first page: If
-  the app is closed while it is open, it opens again on the next start (the owner's report, 2026-11-30: It had counted
-  as seen as soon as it opened). About › How Watchdog works opens it again. While it has not
-  been seen, the main screen does not ask for the notification permission itself: The introduction's last page does,
-  and the main screen asks after it only if the permission was still not asked. Page 1 must fit the screen without
-  scrolling on the Samsung test phone with its wider font: The badge is 72 dp and the setting rows are tight.
+  Blocker on phones that have it. 2: It has no permission to change settings (said in so many words, the owner's
+  request), the user turns the setting off, it is not an antivirus app. 3: How it checks, and the notification
+  permission (the button turns into a green "Notifications are allowed" once notifications can reach the user). Back,
+  Next (Get started on the last page) and Skip, page dots, sideways swipe. The language at the top left (the owner's
+  request, 2026-11-30): A new install opens in English, so the language can be chosen before reading. It opens the same
+  choice window as Settings › Language and rebuilds the introduction on the same page. The main screen below remembers
+  the language it was built in and rebuilds itself when it comes back. The back gesture goes one page back and closes
+  the introduction on the first page (`OnBackInvokedCallback` from Android 13, `onBackPressed` on Android 12). It opens
+  by itself while `Store.introSeen` is false, so also once after the update that brought it. It counts as seen only when
+  the user leaves it with Skip, Get started or back on the first page: If the app is closed while it is open, it opens
+  again on the next start (the owner's report, 2026-11-30: It had counted as seen as soon as it opened). About › How
+  Watchdog works opens it again. While it has not been seen, the main screen does not ask for the notification
+  permission itself: The introduction's last page does, and the main screen asks after it only if the permission was
+  still not asked. Page 1 must fit the screen without scrolling on the Samsung test phone with its wider font: The badge
+  is 72 dp and the setting rows are tight.
 - **About's second card:** How Watchdog works, Share Watchdog and Rate on Google Play, as rows like the Settings card.
 - The final visual check is done on a phone, not only in a browser or the emulator: Samsung's font is wider. In the
   drafts "Kablosuz hata ayıklama" and the next check fit on one line, on the phone they wrapped. The tiles therefore use

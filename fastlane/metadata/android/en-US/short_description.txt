@@ -1,1 +1,1 @@
-Reminds you of debugging and unknown app installs left on. Changes nothing.
+Reminds you of USB debugging and unknown app installs left on. Changes nothing.

@@ -1,6 +1,6 @@
 Watchdog reminds you of USB debugging, wireless debugging (ADB over Wi-Fi) and app install permissions you left on, and of Samsung's Auto Blocker you turned off.
 
-Turning on USB debugging or wireless debugging in Developer options, or allowing an app to install unknown apps, takes a moment. Turning it off afterwards is easy to forget, and the phone stays open for days. Watchdog checks these settings at the interval you choose (weekly by default) and reminds you with a notification while one is still on. Tapping the notification opens the app, and tapping a setting opens its page in Settings. You turn the setting off yourself: Watchdog cannot change any setting.
+Turning on USB debugging or wireless debugging in Developer options, or allowing an app to install unknown apps, takes a moment. Turning it off afterwards is easy to forget, and the phone stays open for days. Watchdog checks these settings at the interval you choose (weekly by default) and reminds you with a notification while one is still on. Tapping the notification opens the app, and tapping a setting opens its page in Settings. You turn the setting off yourself: Watchdog has no permission to change any setting.
 
 Who it is for
 • Developers and testers who connect their phone to a computer with ADB.

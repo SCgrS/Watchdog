@@ -80,7 +80,7 @@
     <string name="intro_watch_text">These settings let apps onto your phone from outside the official store. Turned on for one install, they are easily forgotten. Watchdog reminds you when one is left on.</string>
     <string name="intro_auto_blocker">On Samsung phones it also reminds you to turn Auto Blocker back on.</string>
     <string name="intro_read_title">It only reads, you decide</string>
-    <string name="intro_read_text">Watchdog cannot turn a setting on or off and does not connect to the internet. When a setting is on, tap its row on the main screen: Its settings page opens and you turn it off yourself.</string>
+    <string name="intro_read_text">Watchdog has no permission to change your settings and does not connect to the internet. When a setting is on, tap its row on the main screen: Its settings page opens and you turn it off yourself.</string>
     <string name="intro_read_note">It is not an antivirus app. It does not scan apps or files.</string>
     <string name="intro_check_title">Checks on its own</string>
     <string name="intro_check_text">Watchdog checks at the interval you choose (every week at first), when you open it and when you tap Check. If a setting is on, a notification reminds you.</string>
