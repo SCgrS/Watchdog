@@ -253,8 +253,11 @@ Auto Blocker's page is `com.samsung.android.rampart/.ui.MainSettingActivity`, ac
 `com.samsung.android.rampart.action.MAIN_SETTING_ACTIVITY` (exported, needs no permission). It is opened only when the
 package is a system app. If it cannot be opened,
 Security and privacy (`ACTION_SECURITY_SETTINGS`) opens, and if that fails, the Settings app. The other pages are the
-app's notification settings, App info (battery) and the "Manage app if unused" page (`ACTION_AUTO_REVOKE_PERMISSIONS`),
-each with App info as the fallback.
+app's notification settings, the app's own battery page (Unrestricted, Optimized, Restricted) and the "Manage app if
+unused" page (`ACTION_AUTO_REVOKE_PERMISSIONS`), each with App info as the fallback. The battery page has no public
+action: `android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL` with the app's `package:` address is the one the Settings
+app declares for App info's Battery row (the owner's report, 2026-11-30: The battery step opened App info, not the
+battery setting).
 
 ## Decision logic
 
@@ -382,8 +385,15 @@ dark). The status card is the main element of the screen.
   the mode for the app and recreates the screen. Status and navigation bar icons follow (`@bool/light_bars`).
 - **Icons:** Material Icons (Google, Apache-2.0), 24 dp vectors in `res/drawable/ic_*.xml`, colored where they are
   used. The logo in the header (`ic_logo.xml`) is the launcher icon's visible part on a rounded vermilion square.
-- **Equal tiles:** `TileColumn` gives the tiles of USB debugging, wireless debugging and Install unknown apps the
-  height of the tallest, so they read as cards of one size when a long name wraps. Auto Blocker's tile keeps its own.
+- **Equal rows:** `TileColumn` gives every row of a card the height of the tallest, so the rows read as one size when a
+  long name or a line under it wraps (the owner's rule for every app, 2026-11-30). It holds the status tiles (Auto
+  Blocker's tile keeps its own height), the Settings card, About's rows and the introduction's two cards. A new card with
+  rows uses it too: The card is a `TileColumn` and each row has `android:tag="equal"` (dividers are not tagged).
+- **Landscape:** `layout-land/` has its own `activity_main.xml` and `activity_intro.xml` with the same views and ids (the
+  owner's report, 2026-11-30: In landscape the introduction's bars left little room for the page). The main screen puts
+  the status card on the left and Settings and About on the right. The introduction gives each page two columns, lets
+  the language and Skip scroll away with the page and puts Back, the page dots and Next in one row. The landscape files
+  were made from the portrait ones: A change to one usually needs the same change in the other.
 - The Check button sits 12 dp from the card's edges, so the corners nest (28 dp card, 16 dp button).
 - **Links:** Only the developer's address is a link (`URLSpan`, underlined, `@color/link`). It opens in the browser.
 - Since Android 15 the screen is drawn edge to edge. Scrolled content is cut below the status bar and the last row ends

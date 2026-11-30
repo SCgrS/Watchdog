@@ -180,6 +180,15 @@
         <item name="android:textSize">14sp</item>
     </style>
 
+    <!-- A column of an introduction page in landscape (layout-land/activity_intro.xml). -->
+    <style name="IntroColumn">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
     <!-- A watched setting on the first page: Icon on a neutral square, name and where it lives. -->
     <style name="IntroSetting">
         <item name="android:layout_width">match_parent</item>

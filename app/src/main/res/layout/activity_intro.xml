@@ -93,11 +93,14 @@
                     style="@style/IntroText"
                     android:text="@string/intro_watch_text" />
 
-                <LinearLayout
+                <!-- Every row has the height of the tallest (TileColumn). -->
+                <com.cgrshn.watchdog.TileColumn
                     style="@style/Card"
                     android:layout_marginTop="20dp">
 
-                    <LinearLayout style="@style/IntroSetting">
+                    <LinearLayout
+                        style="@style/IntroSetting"
+                        android:tag="equal">
 
                         <FrameLayout style="@style/IntroSettingBadge">
 
@@ -123,7 +126,9 @@
                         style="@style/Divider"
                         android:layout_marginStart="68dp" />
 
-                    <LinearLayout style="@style/IntroSetting">
+                    <LinearLayout
+                        style="@style/IntroSetting"
+                        android:tag="equal">
 
                         <FrameLayout style="@style/IntroSettingBadge">
 
@@ -149,7 +154,9 @@
                         style="@style/Divider"
                         android:layout_marginStart="68dp" />
 
-                    <LinearLayout style="@style/IntroSetting">
+                    <LinearLayout
+                        style="@style/IntroSetting"
+                        android:tag="equal">
 
                         <FrameLayout style="@style/IntroSettingBadge">
 
@@ -170,7 +177,7 @@
                                 android:text="@string/location_special_access" />
                         </LinearLayout>
                     </LinearLayout>
-                </LinearLayout>
+                </com.cgrshn.watchdog.TileColumn>
 
                 <!-- Only on phones that have Auto Blocker (Samsung). -->
                 <TextView
@@ -241,7 +248,7 @@
                     android:accessibilityHeading="true"
                     android:text="@string/intro_steps_title" />
 
-                <LinearLayout
+                <com.cgrshn.watchdog.TileColumn
                     android:id="@+id/intro_steps"
                     style="@style/Card" />
             </LinearLayout>

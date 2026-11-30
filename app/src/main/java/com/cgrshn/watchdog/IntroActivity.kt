@@ -233,6 +233,7 @@ class IntroActivity : Activity() {
             row.findViewById<ImageView>(R.id.step_icon).setImageResource(step.icon)
             row.findViewById<TextView>(R.id.step_name).setText(step.name)
             row.setOnClickListener { step.open() }
+            row.tag = TileColumn.EQUAL
             container.addView(row)
             steps += step to row
         }

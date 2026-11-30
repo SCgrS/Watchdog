@@ -169,17 +169,21 @@
                 android:text="@string/check" />
         </LinearLayout>
 
-        <!-- Settings: Check interval (with the next check under it), language and theme. -->
+        <!--
+            Settings: Check interval (with the next check under it), language and theme. Every row has the height of the
+            tallest (TileColumn).
+        -->
         <TextView
             style="@style/SectionTitle"
             android:accessibilityHeading="true"
             android:text="@string/settings_title" />
 
-        <LinearLayout style="@style/Card">
+        <com.cgrshn.watchdog.TileColumn style="@style/Card">
 
             <LinearLayout
                 android:id="@+id/interval_row"
-                style="@style/SettingRow">
+                style="@style/SettingRow"
+                android:tag="equal">
 
                 <ImageView
                     style="@style/SettingIcon"
@@ -224,7 +228,8 @@
 
             <LinearLayout
                 android:id="@+id/language_row"
-                style="@style/SettingRow">
+                style="@style/SettingRow"
+                android:tag="equal">
 
                 <ImageView
                     style="@style/SettingIcon"
@@ -250,7 +255,8 @@
 
             <LinearLayout
                 android:id="@+id/theme_row"
-                style="@style/SettingRow">
+                style="@style/SettingRow"
+                android:tag="equal">
 
                 <ImageView
                     style="@style/SettingIcon"
@@ -271,7 +277,7 @@
                     style="@style/Chevron"
                     android:importantForAccessibility="no" />
             </LinearLayout>
-        </LinearLayout>
+        </com.cgrshn.watchdog.TileColumn>
 
         <!-- About: What the app is and is not, the version and the developer's link. -->
         <TextView
@@ -326,14 +332,15 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- The introduction again, sharing the app and rating it on Google Play. -->
-        <LinearLayout
+        <!-- The introduction again, sharing the app and rating it on Google Play. Rows of equal height. -->
+        <com.cgrshn.watchdog.TileColumn
             style="@style/Card"
             android:layout_marginTop="12dp">
 
             <LinearLayout
                 android:id="@+id/intro_row"
-                style="@style/SettingRow">
+                style="@style/SettingRow"
+                android:tag="equal">
 
                 <ImageView
                     style="@style/SettingIcon"
@@ -355,7 +362,8 @@
 
             <LinearLayout
                 android:id="@+id/share_row"
-                style="@style/SettingRow">
+                style="@style/SettingRow"
+                android:tag="equal">
 
                 <ImageView
                     style="@style/SettingIcon"
@@ -377,7 +385,8 @@
 
             <LinearLayout
                 android:id="@+id/rate_row"
-                style="@style/SettingRow">
+                style="@style/SettingRow"
+                android:tag="equal">
 
                 <ImageView
                     style="@style/SettingIcon"
@@ -394,6 +403,6 @@
                     style="@style/Chevron"
                     android:importantForAccessibility="no" />
             </LinearLayout>
-        </LinearLayout>
+        </com.cgrshn.watchdog.TileColumn>
     </LinearLayout>
 </ScrollView>

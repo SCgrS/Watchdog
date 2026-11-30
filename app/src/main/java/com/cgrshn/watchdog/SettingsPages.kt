@@ -29,6 +29,12 @@ object SettingsPages {
      */
     private const val SETTINGS_PACKAGE = "com.android.settings"
 
+    /**
+     * The app's own battery page (Unrestricted, Optimized, Restricted). Not in the public SDK: The Settings app (AOSP and
+     * Samsung) declares it for App info's Battery row. If it is missing, App info opens.
+     */
+    private const val APP_BATTERY_ACTION = "android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL"
+
     /** Samsung's Auto Blocker screen (exported, needs no permission). */
     private const val AUTO_BLOCKER_SCREEN = "com.samsung.android.rampart.ui.MainSettingActivity"
     private const val AUTO_BLOCKER_ACTION = "com.samsung.android.rampart.action.MAIN_SETTING_ACTIVITY"
@@ -81,7 +87,7 @@ object SettingsPages {
             Page.NOTIFICATIONS -> settings(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
             ) + appInfo
-            Page.BATTERY -> appInfo
+            Page.BATTERY -> settings(Intent(APP_BATTERY_ACTION, packageUri)) + appInfo
             Page.PAUSE -> settings(Intent(Intent.ACTION_AUTO_REVOKE_PERMISSIONS, packageUri)) + appInfo
             Page.UNKNOWN_APPS -> {
                 val list = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)

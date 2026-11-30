@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The introduction in landscape (the owner's report, 2026-11-30: In landscape the bars left little room for the page).
+    The same views and ids as layout/activity_intro.xml, arranged for a short screen: The language and Skip scroll away
+    with the page, each page has two columns, and Back, the page dots and Next share one row at the bottom. Written by
+    hand from the portrait layout: A change to one usually needs the same change in the other.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/intro_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:filterTouchesWhenObscured="true"
+    android:orientation="vertical"
+    tools:ignore="TooDeepLayout">
+
+    <ScrollView
+        android:id="@+id/intro_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Language: Opens the same choice window as Settings › Language. Shows the current language. -->
+                <TextView
+                    android:id="@+id/intro_language"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/text_button_background"
+                    android:drawableStart="@drawable/ic_language"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/text_secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center_vertical"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- Skip: Closes the introduction from any page. -->
+                <TextView
+                    android:id="@+id/intro_skip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/text_button_background"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:minWidth="64dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/intro_skip"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/intro_pages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp"
+                android:paddingBottom="12dp">
+
+                <!-- Page 1: The settings Watchdog watches. -->
+                <LinearLayout
+                    android:id="@+id/intro_page_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityPaneTitle="@string/intro_watch_title"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/IntroColumn">
+
+                        <ImageView
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_logo" />
+
+                        <TextView
+                            style="@style/IntroTitle"
+                            android:text="@string/intro_watch_title" />
+
+                        <TextView
+                            style="@style/IntroText"
+                            android:text="@string/intro_watch_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/IntroColumn"
+                        android:layout_marginStart="32dp">
+
+                        <com.cgrshn.watchdog.TileColumn
+                            style="@style/Card"
+                            android:layout_marginTop="0dp">
+
+                            <LinearLayout
+                                style="@style/IntroSetting"
+                                android:tag="equal">
+
+                                <FrameLayout style="@style/IntroSettingBadge">
+
+                                    <ImageView
+                                        style="@style/IntroSettingIcon"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_usb" />
+                                </FrameLayout>
+
+                                <LinearLayout style="@style/IntroSettingTexts">
+
+                                    <TextView
+                                        style="@style/RowTitle"
+                                        android:text="@string/usb_debugging" />
+
+                                    <TextView
+                                        style="@style/RowSubtitle"
+                                        android:text="@string/location_developer_options" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View
+                                style="@style/Divider"
+                                android:layout_marginStart="68dp" />
+
+                            <LinearLayout
+                                style="@style/IntroSetting"
+                                android:tag="equal">
+
+                                <FrameLayout style="@style/IntroSettingBadge">
+
+                                    <ImageView
+                                        style="@style/IntroSettingIcon"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_wifi" />
+                                </FrameLayout>
+
+                                <LinearLayout style="@style/IntroSettingTexts">
+
+                                    <TextView
+                                        style="@style/RowTitle"
+                                        android:text="@string/wireless_debugging" />
+
+                                    <TextView
+                                        style="@style/RowSubtitle"
+                                        android:text="@string/location_developer_options" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View
+                                style="@style/Divider"
+                                android:layout_marginStart="68dp" />
+
+                            <LinearLayout
+                                style="@style/IntroSetting"
+                                android:tag="equal">
+
+                                <FrameLayout style="@style/IntroSettingBadge">
+
+                                    <ImageView
+                                        style="@style/IntroSettingIcon"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/ic_install" />
+                                </FrameLayout>
+
+                                <LinearLayout style="@style/IntroSettingTexts">
+
+                                    <TextView
+                                        style="@style/RowTitle"
+                                        android:text="@string/unknown_apps" />
+
+                                    <TextView
+                                        style="@style/RowSubtitle"
+                                        android:text="@string/location_special_access" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.cgrshn.watchdog.TileColumn>
+
+                        <!-- Only on phones that have Auto Blocker (Samsung). -->
+                        <TextView
+                            android:id="@+id/intro_auto_blocker"
+                            style="@style/IntroNote"
+                            android:text="@string/intro_auto_blocker"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Page 2: It has no permission to change settings. The user turns the setting off. -->
+                <LinearLayout
+                    android:id="@+id/intro_page_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityPaneTitle="@string/intro_read_title"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <LinearLayout style="@style/IntroColumn">
+
+                        <FrameLayout style="@style/IntroBadge">
+
+                            <ImageView
+                                style="@style/IntroBadgeIcon"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_visibility" />
+                        </FrameLayout>
+
+                        <TextView
+                            style="@style/IntroTitle"
+                            android:text="@string/intro_read_title" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/IntroColumn"
+                        android:layout_marginStart="32dp">
+
+                        <TextView
+                            style="@style/IntroText"
+                            android:text="@string/intro_read_text" />
+
+                        <TextView
+                            style="@style/IntroNote"
+                            android:text="@string/intro_read_note" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Page 3: How it checks, and the settings the reminders depend on. -->
+                <LinearLayout
+                    android:id="@+id/intro_page_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityPaneTitle="@string/intro_check_title"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <LinearLayout style="@style/IntroColumn">
+
+                        <FrameLayout style="@style/IntroBadge">
+
+                            <ImageView
+                                style="@style/IntroBadgeIcon"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_notifications" />
+                        </FrameLayout>
+
+                        <TextView
+                            style="@style/IntroTitle"
+                            android:text="@string/intro_check_title" />
+
+                        <TextView
+                            style="@style/IntroText"
+                            android:text="@string/intro_check_text" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/IntroColumn"
+                        android:layout_marginStart="32dp">
+
+                        <!-- The settings the reminders depend on. Rows (row_intro_step) are added in code. -->
+                        <TextView
+                            style="@style/SectionTitle"
+                            android:layout_marginTop="0dp"
+                            android:accessibilityHeading="true"
+                            android:text="@string/intro_steps_title" />
+
+                        <com.cgrshn.watchdog.TileColumn
+                            android:id="@+id/intro_steps"
+                            style="@style/Card" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Back, the page dots and Next in one row. Back keeps its place while it is hidden on the first page. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="32dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="12dp">
+
+        <FrameLayout
+            android:layout_width="200dp"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/intro_back"
+                style="@style/ButtonQuiet"
+                android:text="@string/intro_back" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <!-- Page dots, added in code. Screen readers read "Page 1 of 3". -->
+            <LinearLayout
+                android:id="@+id/intro_dots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/intro_next"
+            style="@style/ButtonBrand"
+            android:layout_width="200dp"
+            android:text="@string/intro_next" />
+    </LinearLayout>
+</LinearLayout>
