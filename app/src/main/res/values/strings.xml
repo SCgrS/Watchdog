@@ -84,7 +84,17 @@
     <string name="intro_read_note">It is not an antivirus app. It does not scan apps or files.</string>
     <string name="intro_check_title">Checks on its own</string>
     <string name="intro_check_text">Watchdog checks at the interval you choose (every week at first), when you open it and when you tap Check. If a setting is on, a notification reminds you.</string>
-    <string name="intro_notifications_allowed">Notifications are allowed</string>
+    <!-- The card on the last page: The settings the reminders depend on. Each row: Name, then what to do or the state. -->
+    <string name="intro_steps_title">So reminders reach you</string>
+    <string name="step_notifications">Notifications</string>
+    <string name="step_notifications_todo">Allow them</string>
+    <string name="step_notifications_done">Allowed</string>
+    <string name="step_battery">Battery</string>
+    <string name="step_battery_todo">Choose Battery › Unrestricted</string>
+    <string name="step_battery_done">Unrestricted</string>
+    <string name="step_unused">Manage app if unused</string>
+    <string name="step_unused_todo">Turn the switch off</string>
+    <string name="step_unused_done">Off</string>
 
     <!-- Warnings -->
     <string name="notifications_off">Notifications are off. Reminders will not appear.</string>

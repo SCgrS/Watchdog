@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A step on the introduction's last page: Icon, name, the state under it (amber while something is to do, green when
+    done) and a chevron or a check. A tap opens the matching permission question or settings page.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/IntroSetting"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    tools:ignore="Overdraw">
+
+    <FrameLayout style="@style/IntroSettingBadge">
+
+        <ImageView
+            android:id="@+id/step_icon"
+            style="@style/IntroSettingIcon"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <LinearLayout style="@style/IntroSettingTexts">
+
+        <TextView
+            android:id="@+id/step_name"
+            style="@style/RowTitle" />
+
+        <TextView
+            android:id="@+id/step_state"
+            style="@style/RowSubtitle" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/step_mark"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no" />
+</LinearLayout>

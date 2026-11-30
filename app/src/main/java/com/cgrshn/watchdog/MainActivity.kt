@@ -2,7 +2,6 @@ package com.cgrshn.watchdog
 
 import android.Manifest
 import android.app.Activity
-import android.app.ActivityManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -15,7 +14,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.PowerManager
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.method.LinkMovementMethod
@@ -335,11 +333,9 @@ class MainActivity : Activity() {
         val box = find<View>(R.id.background_warning)
         val text = find<TextView>(R.id.background_warning_text)
         val button = find<Button>(R.id.background_button)
-        val restricted = getSystemService(ActivityManager::class.java).isBackgroundRestricted
-        // Samsung puts apps to sleep whose battery setting is not "Unrestricted" and that were not opened for a while.
-        // Their alarms do not ring.
-        val canSleep = !getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
-        val canBePaused = !packageManager.isAutoRevokeWhitelisted
+        val restricted = Readiness.backgroundRestricted(this)
+        val canSleep = Readiness.canSleep(this)
+        val canBePaused = Readiness.canBePaused(this)
         when {
             restricted || canSleep -> {
                 box.visibility = View.VISIBLE

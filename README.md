@@ -29,7 +29,8 @@ app watches the debugging settings and Install unknown apps.
 3. Open the file and install it. If the phone asks for permission to install from this source, allow it. Watchdog will
    remind you to turn this permission off again. If Google Play Protect warns about an unknown app, open the details and
    choose **Install anyway**. The warning appears because the app does not come from the Play Store.
-4. Open Watchdog. A short introduction explains what it watches and asks for notifications: Allow them.
+4. Open Watchdog. A short introduction explains what it watches. On its last page, complete the three steps: Allow
+   notifications, set the battery to Unrestricted and turn off Manage app if unused.
 5. As the app suggests, choose **App info › Battery › Unrestricted**. Otherwise Samsung can put the app to sleep and
    reminders will not arrive.
 6. Turn Auto Blocker back on.
@@ -108,7 +109,9 @@ the right settings page.
 ### Introduction
 
 On first start a short introduction of three pages shows the settings Watchdog watches, what it does and does not do,
-and how it checks. Its last page asks for the notification permission. The language can be chosen at its top left.
+and how it checks. Its last page lists the three settings the reminders depend on in one card: Notifications, Battery
+› Unrestricted and Manage app if unused turned off. Each step opens with a tap and turns green when it is done. The
+language can be chosen at the top left.
 **About › How Watchdog works** opens it again.
 
 ### Language and theme

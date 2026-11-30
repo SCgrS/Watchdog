@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     The introduction: Three pages shown one at a time (what is watched, what the app does and does not do, how it checks
-    and the notification permission), the page dots, and Back and Next at the bottom. The language at the top left, Skip
+    with the three settings the reminders depend on), the page dots, and Back and Next at the bottom. The language at the top left, Skip
     at the top right. The pages can also be swiped.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -208,7 +208,7 @@
                     android:text="@string/intro_read_note" />
             </LinearLayout>
 
-            <!-- Page 3: How it checks, and the notification permission. -->
+            <!-- Page 3: How it checks, and the settings the reminders depend on. -->
             <LinearLayout
                 android:id="@+id/intro_page_3"
                 android:accessibilityPaneTitle="@string/intro_check_title"
@@ -231,28 +231,19 @@
                     style="@style/IntroText"
                     android:text="@string/intro_check_text" />
 
-                <Button
-                    android:id="@+id/intro_allow"
-                    style="@style/ButtonOutline"
-                    android:layout_marginTop="28dp"
-                    android:text="@string/allow_notifications" />
-
-                <!-- Shown instead of the button once notifications can reach the user. -->
+                <!--
+                    The three settings the reminders depend on, in one card: Notifications, battery and pausing. Rows
+                    (row_intro_step) are added in code.
+                -->
                 <TextView
-                    android:id="@+id/intro_allowed"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
-                    android:drawableStart="@drawable/ic_check"
-                    android:drawablePadding="8dp"
-                    android:drawableTint="@color/safe_text"
-                    android:fontFamily="sans-serif-medium"
-                    android:gravity="center_vertical"
-                    android:minHeight="48dp"
-                    android:text="@string/intro_notifications_allowed"
-                    android:textColor="@color/safe_text"
-                    android:textSize="15sp"
-                    android:visibility="gone" />
+                    style="@style/SectionTitle"
+                    android:layout_marginTop="20dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/intro_steps_title" />
+
+                <LinearLayout
+                    android:id="@+id/intro_steps"
+                    style="@style/Card" />
             </LinearLayout>
         </FrameLayout>
     </ScrollView>

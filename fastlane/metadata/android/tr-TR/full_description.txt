@@ -14,7 +14,7 @@ Neye bakar
 • Samsung telefonlarda Otomatik Engelleyici (One UI 6 ve sonrası)
 
 Nasıl çalışır
-• İlk açılışta kısa bir tanıtım Watchdog'un neye baktığını, ne yapıp ne yapmadığını gösterir ve bildirim izni ister. Dil de orada seçilebilir. Tanıtım Hakkında bölümünden yeniden açılabilir.
+• İlk açılışta kısa bir tanıtım Watchdog'un neye baktığını, ne yapıp ne yapmadığını gösterir. Bildirim, pil ve kullanılmayan uygulama ayarlarını tek dokunuşla açtırır. Dil de orada seçilebilir. Tanıtım Hakkında bölümünden yeniden açılabilir.
 • Seçtiğiniz aralıkta bakar: Saatte birden haftada bire dek.
 • Ayar açık kaldıkça hatırlatma her aralıkta yeniden gelir.
 • Ayarı kapatınca bildirim hemen kalkar (bilinmeyen uygulama izninde Watchdog'a dönünce).

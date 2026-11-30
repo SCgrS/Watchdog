@@ -17,7 +17,8 @@ target SDK 37. The sources are in `app/src/main/java/com/cgrshn/watchdog`:
 | File | Contents |
 |---|---|
 | `MainActivity.kt` | The single screen: Status card with the Check button, Settings (interval, language, theme), About (with How Watchdog works, Share and Rate) |
-| `IntroActivity.kt` | The introduction: Three pages and the notification permission, on first start and from About |
+| `IntroActivity.kt` | The introduction: Three pages, the last with the steps for reminders, on first start and from About |
+| `Readiness.kt` | Battery restriction, sleeping and pausing: The checks behind the main screen's warnings and the introduction's steps |
 | `ChoiceDialog.kt` | The app's own choice window for the check interval, the language and the theme |
 | `Checker.kt` | One check: Reads the settings, makes the decision, applies the notification and the schedule |
 | `Decision.kt` | All decision rules, independent of Android (`State`, `Snapshot`, `Trigger`, `ReminderType`, `Delivery`, `Outcome`) |
@@ -396,20 +397,23 @@ dark). The status card is the main element of the screen.
 - **Introduction** (`IntroActivity`, the owner's request after the Testers Community feedback report, 2026-11-30): Three
   pages shown one at a time. 1: The three watched settings in a card like the main screen's, with a line about Auto
   Blocker on phones that have it. 2: It has no permission to change settings (said in so many words, the owner's
-  request), the user turns the setting off, it is not an antivirus app. 3: How it checks, and the notification
-  permission (the button turns into a green "Notifications are allowed" once notifications can reach the user). Back,
-  Next (Get started on the last page) and Skip, page dots, sideways swipe. The language at the top left (the owner's
-  request, 2026-11-30): A new install opens in English, so the language can be chosen before reading. It opens the same
-  choice window as Settings › Language and rebuilds the introduction on the same page. The main screen below remembers
-  the language it was built in and rebuilds itself when it comes back. The back gesture goes one page back and closes
-  the introduction on the first page (`OnBackInvokedCallback` from Android 13, `onBackPressed` on Android 12). It opens
-  by itself while `Store.introSeen` is false, so also once after the update that brought it. It counts as seen only when
-  the user leaves it with Skip, Get started or back on the first page: If the app is closed while it is open, it opens
-  again on the next start (the owner's report, 2026-11-30: It had counted as seen as soon as it opened). About › How
-  Watchdog works opens it again. While it has not been seen, the main screen does not ask for the notification
-  permission itself: The introduction's last page does, and the main screen asks after it only if the permission was
-  still not asked. Page 1 must fit the screen without scrolling on the Samsung test phone with its wider font: The badge
-  is 72 dp and the setting rows are tight.
+  request), the user turns the setting off, it is not an antivirus app. 3: How it checks, and the settings the reminders
+  depend on in one card (the owner's request, 2026-11-30): Notifications, Battery (Unrestricted) and Manage app if
+  unused (off). A step is amber with a chevron while it is to do and green with a check when it is done. A tap opens the
+  permission question (notifications) or the settings page, the same pages as the main screen's warnings (`Readiness`,
+  `Page.BATTERY`, `Page.PAUSE`). The steps are read again when the screen comes back. Back, Next (Get started on the
+  last page) and Skip, page dots, sideways swipe. The language at the top left (the owner's request, 2026-11-30): A new
+  install opens in English, so the language can be chosen before reading. It opens the same choice window as Settings ›
+  Language and rebuilds the introduction on the same page. The main screen below remembers the language it was built in
+  and rebuilds itself when it comes back. The back gesture goes one page back and closes the introduction on the first
+  page (`OnBackInvokedCallback` from Android 13, `onBackPressed` on Android 12). It opens by itself while
+  `Store.introSeen` is false, so also once after the update that brought it. It counts as seen only when the user leaves
+  it with Skip, Get started or back on the first page: If the app is closed while it is open, it opens again on the next
+  start (the owner's report, 2026-11-30: It had counted as seen as soon as it opened). About › How Watchdog works opens
+  it again. While it has not been seen, the main screen does not ask for the notification permission itself: The
+  introduction's last page does, and the main screen asks after it only if the permission was still not asked. Steps
+  left undone also stay as warnings on the main screen. Page 1 must fit the screen without scrolling on the Samsung test
+  phone with its wider font: The badge is 72 dp and the setting rows are tight.
 - **About's second card:** How Watchdog works, Share Watchdog and Rate on Google Play, as rows like the Settings card.
 - The final visual check is done on a phone, not only in a browser or the emulator: Samsung's font is wider. In the
   drafts "Kablosuz hata ayıklama" and the next check fit on one line, on the phone they wrapped. The tiles therefore use
@@ -477,6 +481,10 @@ What was checked:
   back. The notification shows only Show details, which points to `MainActivity`. On this phone the Auto Blocker tile
   appears, the Install unknown apps tile names the allowed app.
 
+- Introduction steps (2026-11-30, 0.1.6, after removing the app so nothing was set): Page 3 showed all three steps in
+  amber. Battery and Manage app if unused opened App info (`InstalledAppDetails`, on this phone also for
+  `ACTION_AUTO_REVOKE_PERMISSIONS`). After `dumpsys deviceidle whitelist +` and `appops set ...
+  AUTO_REVOKE_PERMISSIONS_IF_UNUSED ignore`, the two steps turned green with "Unrestricted" and "Off".
 - Introduction, Share and Rate (2026-11-30, 0.1.6): After the update the introduction opened by itself, in Turkish and
   English, light and dark. Page 1 fits the screen with the Auto Blocker line. Next, the sideways swipe and the back key
   move through the pages, back on page 1 closes it. With the notification permission revoked (`pm revoke`), page 3

@@ -10,10 +10,12 @@ import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.view.GestureDetector
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowInsets
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -23,7 +25,8 @@ import kotlin.math.roundToInt
 
 /**
  * The introduction: Three pages about what Watchdog watches, what it does and does not do, and how it checks. The last
- * page asks for the notification permission. It opens by itself the first time the app is opened (also after the update
+ * page shows the three settings the reminders depend on in one card (notifications, battery, pausing), each opened with
+ * a tap. It opens by itself the first time the app is opened (also after the update
  * that brought it), later from About › How Watchdog works. Not exported: Only the app opens it.
  *
  * Back, Next and Skip move through it. The pages can also be swiped. The back gesture goes to the previous page and
@@ -36,6 +39,7 @@ class IntroActivity : Activity() {
     private lateinit var store: Store
     private lateinit var pages: List<View>
     private var page = 0
+    private val steps = mutableListOf<Pair<Step, View>>()
 
     /** The introduction is in the app's chosen language, like the main screen. */
     override fun attachBaseContext(newBase: Context) {
@@ -56,7 +60,7 @@ class IntroActivity : Activity() {
         find<View>(R.id.intro_skip).setOnClickListener { close() }
         find<Button>(R.id.intro_back).setOnClickListener { go(page - 1) }
         find<Button>(R.id.intro_next).setOnClickListener { if (page == pages.lastIndex) close() else go(page + 1) }
-        find<Button>(R.id.intro_allow).setOnClickListener { allowNotifications() }
+        buildSteps()
         setUpSwipe()
         // Back goes one page back, and on the first page leaves the introduction as seen.
         if (Build.VERSION.SDK_INT >= 33) {
@@ -68,8 +72,8 @@ class IntroActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        // Coming back from the notification settings: The button turns into "Notifications are allowed".
-        showNotificationState()
+        // Coming back from a settings page: The step turns green when it is done.
+        showSteps()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -79,7 +83,7 @@ class IntroActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        showNotificationState()
+        showSteps()
     }
 
     /**
@@ -151,7 +155,7 @@ class IntroActivity : Activity() {
         // On the last page Get started does the same as Skip.
         find<View>(R.id.intro_skip).visibility = if (page == pages.lastIndex) View.INVISIBLE else View.VISIBLE
         showDots()
-        showNotificationState()
+        showSteps()
     }
 
     private fun buildDots() {
@@ -201,11 +205,52 @@ class IntroActivity : Activity() {
         }
     }
 
-    /** The last page shows the button while reminders cannot reach the user, and "Notifications are allowed" after. */
-    private fun showNotificationState() {
-        val allowed = Notifier.canReach(this)
-        find<View>(R.id.intro_allow).visibility = if (allowed) View.GONE else View.VISIBLE
-        find<View>(R.id.intro_allowed).visibility = if (allowed) View.VISIBLE else View.GONE
+    /**
+     * The steps of the last page, in the owner's order: Notifications, battery Unrestricted, and Manage app if unused
+     * turned off. The same checks as the main screen's warnings. A tap opens the step's permission question or settings
+     * page, also when the step is done.
+     */
+    private fun buildSteps() {
+        val container = find<LinearLayout>(R.id.intro_steps)
+        val inflater = LayoutInflater.from(this)
+        val list = listOf(
+            Step(R.drawable.ic_notifications, R.string.step_notifications, R.string.step_notifications_todo,
+                R.string.step_notifications_done, { Notifier.canReach(this) }, { allowNotifications() }),
+            Step(R.drawable.ic_battery, R.string.step_battery, R.string.step_battery_todo, R.string.step_battery_done,
+                { Readiness.batteryUnrestricted(this) }, { SettingsPages.open(this, Page.BATTERY) }),
+            Step(R.drawable.ic_hourglass, R.string.step_unused, R.string.step_unused_todo, R.string.step_unused_done,
+                { !Readiness.canBePaused(this) }, { SettingsPages.open(this, Page.PAUSE) }),
+        )
+        list.forEachIndexed { index, step ->
+            if (index > 0) {
+                val divider = View(this)
+                divider.setBackgroundColor(getColor(R.color.divider))
+                val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1))
+                params.marginStart = dp(DIVIDER_START_DP)
+                container.addView(divider, params)
+            }
+            val row = inflater.inflate(R.layout.row_intro_step, container, false)
+            row.findViewById<ImageView>(R.id.step_icon).setImageResource(step.icon)
+            row.findViewById<TextView>(R.id.step_name).setText(step.name)
+            row.setOnClickListener { step.open() }
+            container.addView(row)
+            steps += step to row
+        }
+    }
+
+    /** Amber while a step is to do, green with a check when it is done. */
+    private fun showSteps() {
+        for ((step, row) in steps) {
+            val done = step.isDone()
+            val state = row.findViewById<TextView>(R.id.step_state)
+            state.setText(if (done) step.done else step.todo)
+            state.setTextColor(getColor(if (done) R.color.safe_text else R.color.risk_text))
+            row.findViewById<ImageView>(R.id.step_mark).apply {
+                setImageResource(if (done) R.drawable.ic_check else R.drawable.ic_chevron)
+                imageTintList = ColorStateList.valueOf(getColor(if (done) R.color.safe_text else R.color.text_muted))
+            }
+            row.contentDescription = "${getString(step.name)}, ${state.text}"
+        }
     }
 
     /**
@@ -238,11 +283,21 @@ class IntroActivity : Activity() {
 
     private fun <T : View> find(id: Int): T = findViewById(id)
 
+    private class Step(
+        val icon: Int,
+        val name: Int,
+        val todo: Int,
+        val done: Int,
+        val isDone: () -> Boolean,
+        val open: () -> Unit,
+    )
+
     private companion object {
         const val KEY_PAGE = "page"
         const val ANIMATION_MS = 200L
         const val DOT_DP = 8
         const val CURRENT_DOT_DP = 24
         const val SWIPE_DP = 64
+        const val DIVIDER_START_DP = 68
     }
 }

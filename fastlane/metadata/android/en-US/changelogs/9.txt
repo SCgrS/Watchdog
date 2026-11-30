@@ -1,1 +1,1 @@
-A short introduction on first start, with the language choice at the top: What Watchdog watches, what it does and does not do, and the notification permission. New rows under About: How Watchdog works, Share Watchdog and Rate on Google Play.
+A short introduction on first start, with the language choice at the top: What Watchdog watches, what it does and does not do, and one card for notifications, battery and unused-app settings. New rows under About: How Watchdog works, Share Watchdog and Rate on Google Play.

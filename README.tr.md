@@ -28,7 +28,8 @@ telefonlarda uygulama hata ayıklama ayarlarını ve bilinmeyen uygulama yüklem
 3. Dosyayı açıp kurun. Telefon bu kaynaktan kurulum için izin isterse verin. Bu izni yeniden kapatmanızı Watchdog
    hatırlatır. Google Play Protect bilinmeyen uygulama uyarısı verirse ayrıntıları açıp **Yine de yükle**'yi seçin.
    Uyarı, uygulama Play Store'dan gelmediği için çıkar.
-4. Watchdog'u açın. Kısa bir tanıtım neye baktığını anlatır ve bildirim izni ister: İzin verin.
+4. Watchdog'u açın. Kısa bir tanıtım neye baktığını anlatır. Son sayfasındaki üç adımı tamamlayın: Bildirimlere izin
+   verin, pili Kısıtlanmamış yapın ve Kullanılmayan uygulamayı yönet'i kapatın.
 5. Uygulamanın önerdiği gibi **Uygulama bilgileri › Pil › Kısıtlanmamış**'ı seçin. Yoksa Samsung uygulamayı uyutabilir ve
    hatırlatmalar gelmez.
 6. Otomatik Engelleyici'yi yeniden açın.
@@ -105,7 +106,9 @@ ayar sayfasını açar.
 ### Tanıtım
 
 İlk açılışta üç sayfalık kısa bir tanıtım Watchdog'un baktığı ayarları, ne yapıp ne yapmadığını ve nasıl denetlediğini
-gösterir. Son sayfası bildirim izni ister. Dil, tanıtımın sol üstünden seçilebilir. **Hakkında › Watchdog nasıl
+gösterir. Son sayfası hatırlatmaların gelmesi için gereken üç ayarı tek kartta gösterir: Bildirimler, Pil ›
+Kısıtlanmamış ve kapalı Kullanılmayan uygulamayı yönet. Her adım dokununca açılır, yapılınca yeşile döner. Dil,
+tanıtımın sol üstünden seçilebilir. **Hakkında › Watchdog nasıl
 çalışır** tanıtımı yeniden açar.
 
 ### Dil ve tema

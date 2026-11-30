@@ -71,7 +71,16 @@
     <string name="intro_read_note">Antivirüs uygulaması değildir. Uygulamaları ve dosyaları taramaz.</string>
     <string name="intro_check_title">Kendiliğinden denetler</string>
     <string name="intro_check_text">Watchdog seçtiğiniz aralıkta (başlangıçta haftada bir), uygulamayı açtığınızda ve Denetle\'ye bastığınızda denetler. Bir ayar açıksa bildirimle hatırlatır.</string>
-    <string name="intro_notifications_allowed">Bildirimlere izin verildi</string>
+    <string name="intro_steps_title">Hatırlatmaların gelmesi için</string>
+    <string name="step_notifications">Bildirimler</string>
+    <string name="step_notifications_todo">İzin verin</string>
+    <string name="step_notifications_done">İzin verildi</string>
+    <string name="step_battery">Pil</string>
+    <string name="step_battery_todo">Pil › Kısıtlanmamış\'ı seçin</string>
+    <string name="step_battery_done">Kısıtlanmamış</string>
+    <string name="step_unused">Kullanılmayan uygulamayı yönet</string>
+    <string name="step_unused_todo">Anahtarı kapatın</string>
+    <string name="step_unused_done">Kapalı</string>
 
     <!-- Warnings -->
     <string name="notifications_off">Bildirimler kapalı. Hatırlatmalar görünmez.</string>
