@@ -333,8 +333,8 @@ Nothing runs in the background all the time. The process lives only for a short 
 
 ## Language
 
-The app speaks English and Turkish. The language is chosen in the app (Settings › Language), independent of the
-phone's language. The default is English.
+The app speaks English and Turkish. The language is chosen in the app (Settings › Language, or at the top of the
+introduction), independent of the phone's language. The default is English.
 
 - English texts are in `values/` (the default), Turkish ones in `values-tr/`. The app's name is "Watchdog" in both
   languages (`translatable="false"`). Setting names follow Samsung's One UI in each language (Developer options, Auto
@@ -397,7 +397,10 @@ dark). The status card is the main element of the screen.
   pages shown one at a time. 1: The three watched settings in a card like the main screen's, with a line about Auto
   Blocker on phones that have it. 2: It only reads, the user turns the setting off, it is not an antivirus app. 3: How
   it checks, and the notification permission (the button turns into a green "Notifications are allowed" once
-  notifications can reach the user). Back, Next (Get started on the last page) and Skip, page dots, sideways swipe. The
+  notifications can reach the user). Back, Next (Get started on the last page) and Skip, page dots, sideways swipe.
+  The language at the top left (the owner's request, 2026-11-30): A new install opens in English, so the language can
+  be chosen before reading. It opens the same choice window as Settings › Language and rebuilds the introduction on the
+  same page. The main screen below remembers the language it was built in and rebuilds itself when it comes back. The
   back gesture goes one page back and closes the introduction on the first page (`OnBackInvokedCallback` from Android
   13, `onBackPressed` on Android 12). It opens by itself while `Store.introSeen` is false, so also once after the update
   that brought it, and counts as seen as soon as it opens. About › How Watchdog works opens it again. While it has not

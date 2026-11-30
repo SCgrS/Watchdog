@@ -14,7 +14,7 @@ What it watches
 • Auto Blocker on Samsung phones (One UI 6 and later)
 
 How it works
-• A short introduction on first start shows what Watchdog watches, what it does and does not do, and asks for the notification permission. It can be opened again from About.
+• A short introduction on first start shows what Watchdog watches, what it does and does not do, and asks for the notification permission. The language can be chosen right there. It can be opened again from About.
 • Checks at the interval you choose, from every hour to every week.
 • While a setting is on, the reminder comes back at every interval.
 • The notification goes away as soon as you turn the setting off (for Install unknown apps, when you come back to Watchdog).

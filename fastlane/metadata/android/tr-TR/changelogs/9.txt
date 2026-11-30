@@ -1,1 +1,1 @@
-İlk açılışta kısa bir tanıtım: Watchdog neye bakar, ne yapar ve ne yapmaz, bildirim izni. Hakkında bölümünde yeni satırlar: Watchdog nasıl çalışır, Watchdog'u paylaş ve Google Play'de puan ver.
+İlk açılışta kısa bir tanıtım, üstünde dil seçimi: Watchdog neye bakar, ne yapar ve ne yapmaz, bildirim izni. Hakkında bölümünde yeni satırlar: Watchdog nasıl çalışır, Watchdog'u paylaş ve Google Play'de puan ver.

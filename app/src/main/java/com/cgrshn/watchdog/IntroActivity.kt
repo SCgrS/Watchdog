@@ -16,6 +16,7 @@ import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import kotlin.math.abs
@@ -27,7 +28,7 @@ import kotlin.math.roundToInt
  * that brought it), later from About › How Watchdog works. Not exported: Only the app opens it.
  *
  * Back, Next and Skip move through it. The pages can also be swiped. The back gesture goes to the previous page and
- * closes the introduction on the first one.
+ * closes the introduction on the first one. The language can be chosen at the top left.
  */
 class IntroActivity : Activity() {
     private lateinit var store: Store
@@ -55,6 +56,7 @@ class IntroActivity : Activity() {
         find<View>(R.id.intro_auto_blocker).visibility =
             if (SettingsReader.autoBlockerIsSystemApp(this)) View.VISIBLE else View.GONE
 
+        showLanguage()
         find<View>(R.id.intro_skip).setOnClickListener { finish() }
         find<Button>(R.id.intro_back).setOnClickListener { go(page - 1) }
         find<Button>(R.id.intro_next).setOnClickListener { if (page == pages.lastIndex) finish() else go(page + 1) }
@@ -89,6 +91,34 @@ class IntroActivity : Activity() {
     @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
     override fun onBackPressed() {
         if (page > 0) go(page - 1) else super.onBackPressed()
+    }
+
+    /**
+     * The language at the top left: The app opens in English the first time, so the language can be chosen before
+     * reading. The same choice window as Settings › Language. After a choice, the visible notification is rewritten
+     * silently in the new language and the introduction is rebuilt in it on the same page. The main screen below
+     * follows when it comes back ([MainActivity.onResume]).
+     */
+    private fun showLanguage() {
+        val current = store.language
+        find<TextView>(R.id.intro_language).apply {
+            text = current.displayName
+            contentDescription = "${getString(R.string.language)}, ${current.displayName}"
+            setOnClickListener {
+                val languages = Language.entries
+                ChoiceDialog.show(
+                    this@IntroActivity,
+                    title = R.string.language,
+                    subtitle = R.string.language_description,
+                    options = languages.map { it.displayName },
+                    selected = languages.indexOf(current),
+                ) { index ->
+                    store.language = languages[index]
+                    Notifier.rewrite(this@IntroActivity, Checker.check(this@IntroActivity, Trigger.SOFT))
+                    recreate()
+                }
+            }
+        }
     }
 
     private fun go(index: Int) {

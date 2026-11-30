@@ -105,7 +105,8 @@ ayar sayfasını açar.
 ### Tanıtım
 
 İlk açılışta üç sayfalık kısa bir tanıtım Watchdog'un baktığı ayarları, ne yapıp ne yapmadığını ve nasıl denetlediğini
-gösterir. Son sayfası bildirim izni ister. **Hakkında › Watchdog nasıl çalışır** tanıtımı yeniden açar.
+gösterir. Son sayfası bildirim izni ister. Dil, tanıtımın sol üstünden seçilebilir. **Hakkında › Watchdog nasıl
+çalışır** tanıtımı yeniden açar.
 
 ### Dil ve tema
 

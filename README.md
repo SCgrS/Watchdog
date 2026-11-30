@@ -108,7 +108,8 @@ the right settings page.
 ### Introduction
 
 On first start a short introduction of three pages shows the settings Watchdog watches, what it does and does not do,
-and how it checks. Its last page asks for the notification permission. **About › How Watchdog works** opens it again.
+and how it checks. Its last page asks for the notification permission. The language can be chosen at its top left.
+**About › How Watchdog works** opens it again.
 
 ### Language and theme
 
