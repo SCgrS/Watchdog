@@ -50,8 +50,6 @@ class MainActivity : Activity() {
 
     private var lastSnapshot: Snapshot? = null
 
-    /** The language the screen was built in. The introduction can change the language while the screen is below it. */
-    private lateinit var shownLanguage: Language
     private val rows = mutableMapOf<String, View>()
     private val locations = mutableMapOf<String, Int>()
 
@@ -64,7 +62,6 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         store = Store(this)
-        shownLanguage = store.language
         Notifier.createChannel(this)
         applyInsets()
         buildStatusRows()
@@ -85,11 +82,6 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        // The language was changed in the introduction: The screen is rebuilt in it.
-        if (store.language != shownLanguage) {
-            recreate()
-            return
-        }
         for (uri in SettingsReader.uris) contentResolver.registerContentObserver(uri, false, observer)
         refresh()
         // While the introduction has not been seen, it asks for the permission on its last page. The screen asks only

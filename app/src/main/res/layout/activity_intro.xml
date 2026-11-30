@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     The introduction: Three pages shown one at a time (what is watched, what the app does and does not do, how it checks
-    with the three settings the reminders depend on), the page dots, and Back and Next at the bottom. The language at the top left, Skip
-    at the top right. The pages can also be swiped.
+    with the three settings the reminders depend on), the page dots, and Back and Next at the bottom, Skip at the top
+    right. The pages can also be swiped.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/intro_root"
@@ -11,51 +11,23 @@
     android:filterTouchesWhenObscured="true"
     android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
+    <!-- Skip: Closes the introduction from any page. -->
+    <TextView
+        android:id="@+id/intro_skip"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="end"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="12dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <!-- Language: Opens the same choice window as Settings › Language. Shows the current language. -->
-        <TextView
-            android:id="@+id/intro_language"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:background="@drawable/text_button_background"
-            android:drawableStart="@drawable/ic_language"
-            android:drawablePadding="8dp"
-            android:drawableTint="@color/text_secondary"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center_vertical"
-            android:paddingStart="12dp"
-            android:paddingEnd="16dp"
-            android:textColor="@color/text_secondary"
-            android:textSize="15sp" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <!-- Skip: Closes the introduction from any page. -->
-        <TextView
-            android:id="@+id/intro_skip"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:background="@drawable/text_button_background"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center"
-            android:minWidth="64dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:text="@string/intro_skip"
-            android:textColor="@color/text_secondary"
-            android:textSize="15sp" />
-    </LinearLayout>
+        android:background="@drawable/text_button_background"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:minWidth="64dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/intro_skip"
+        android:textColor="@color/text_secondary"
+        android:textSize="15sp" />
 
     <ScrollView
         android:id="@+id/intro_scroll"

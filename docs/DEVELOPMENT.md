@@ -344,9 +344,11 @@ Nothing runs in the background all the time. The process lives only for a short 
 
 ## Language
 
-The app speaks English and Turkish. Until a language is chosen in the app (Settings › Language, or at the top of the
-introduction), it uses the phone's first language it has, otherwise English, so a Turkish phone opens in Turkish (the
-owner's request, 2026-11-30, before that the default was always English). A chosen language stays, whatever the phone's.
+The app speaks English and Turkish. Until a language is chosen in Settings › Language, it uses the phone's first
+language it has, otherwise English, so a Turkish phone opens in Turkish (the owner's request, 2026-11-30, before that the
+default was always English). A chosen language stays, whatever the phone's. The introduction had a language choice at
+the top left while a new install always opened in English. With the phone's language it was removed (the owner's
+request, the same day).
 
 - English texts are in `values/` (the default), Turkish ones in `values-tr/`. The app's name is "Watchdog" in both
   languages (`translatable="false"`). Setting names follow Samsung's One UI in each language (Developer options, Auto
@@ -404,8 +406,8 @@ dark). The status card is the main element of the screen.
   the warnings and the status card on the left and Settings and About on the right (a fresh install shows two warnings,
   full width they filled the screen). The introduction is arranged like Android's own setup screens: On each page the
   icon beside the title and the text on the left, the card on the right (a little wider, so "Kullanılmayan uygulamayı
-  yönet" stays on one line and the equal steps keep their one-line height), and the language, Skip, the page dots, Back
-  and Next in one row at the bottom. On the S21 FE all three pages fit without scrolling in both languages. The
+  yönet" stays on one line and the equal steps keep their one-line height), and Skip, the page dots, Back and Next in
+  one row at the bottom. On the S21 FE all three pages fit without scrolling in both languages. The
   landscape files were made from the portrait ones: A change to one usually needs the same change in the other.
 - The Check button sits 12 dp from the card's edges, so the corners nest (28 dp card, 16 dp button).
 - **Links:** Only the developer's address is a link (`URLSpan`, underlined, `@color/link`). It opens in the browser.
@@ -425,10 +427,8 @@ dark). The status card is the main element of the screen.
   unused (off). A step is amber with a chevron while it is to do and green with a check when it is done. A tap opens the
   permission question (notifications) or the settings page, the same pages as the main screen's warnings (`Readiness`,
   `Page.BATTERY`, `Page.PAUSE`). The steps are read again when the screen comes back. Back, Next (Get started on the
-  last page) and Skip, page dots, sideways swipe. The language at the top left (the owner's request, 2026-11-30): A new
-  install opens in the phone's language (English if the app does not have it), and it can be changed before reading. It opens the same choice window as Settings ›
-  Language and rebuilds the introduction on the same page. The main screen below remembers the language it was built in
-  and rebuilds itself when it comes back. The back gesture goes one page back and closes the introduction on the first
+  last page) and Skip, page dots, sideways swipe. It is in the app's language, so a new install shows it in the
+  phone's language (see Language). The back gesture goes one page back and closes the introduction on the first
   page (`OnBackInvokedCallback` from Android 13, `onBackPressed` on Android 12). It opens by itself while
   `Store.introSeen` is false, so also once after the update that brought it. It counts as seen only when the user leaves
   it with Skip, Get started or back on the first page: If the app is closed while it is open, it opens again on the next

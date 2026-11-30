@@ -3,8 +3,8 @@
     The introduction in landscape (the owner's report, 2026-11-30: In landscape the bars left little room for the page).
     The same views and ids as layout/activity_intro.xml, arranged for a short screen like Android's own setup screens:
     On each page the icon beside the title and the text below them on the left, the card on the right (wider, so the
-    longest step name stays on one line). The language, Skip, the page dots, Back and
-    Next share one row at the bottom, so the page has the rest of the height. Written by hand from the portrait layout:
+    longest step name stays on one line). Skip, the page dots, Back and Next share one
+    row at the bottom, so the page has the rest of the height. Written by hand from the portrait layout:
     A change to one usually needs the same change in the other.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -244,7 +244,7 @@
     </ScrollView>
 
     <!--
-        One row at the bottom: The language and Skip on the left, the page dots in the middle, Back and Next on the
+        One row at the bottom: Skip on the left, the page dots in the middle, Back and Next on the
         right. Back is gone on the first page, Skip is hidden on the last.
     -->
     <FrameLayout
@@ -255,44 +255,21 @@
         android:paddingEnd="32dp"
         android:paddingBottom="10dp">
 
-        <LinearLayout
+        <!-- Skip: Closes the introduction from any page. -->
+        <TextView
+            android:id="@+id/intro_skip"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_gravity="start|center_vertical"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <!-- Language: Opens the same choice window as Settings › Language. Shows the current language. -->
-            <TextView
-                android:id="@+id/intro_language"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:background="@drawable/text_button_background"
-                android:drawableStart="@drawable/ic_language"
-                android:drawablePadding="8dp"
-                android:drawableTint="@color/text_secondary"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="16dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
-
-            <!-- Skip: Closes the introduction from any page. -->
-            <TextView
-                android:id="@+id/intro_skip"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:background="@drawable/text_button_background"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center"
-                android:minWidth="64dp"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:text="@string/intro_skip"
-                android:textColor="@color/text_secondary"
-                android:textSize="15sp" />
-        </LinearLayout>
+            android:background="@drawable/text_button_background"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:minWidth="64dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/intro_skip"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
 
         <!-- Page dots, added in code. Screen readers read "Page 1 of 3". -->
         <LinearLayout

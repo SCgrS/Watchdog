@@ -106,14 +106,13 @@ ayar sayfasını açar.
 
 İlk açılışta üç sayfalık kısa bir tanıtım Watchdog'un baktığı ayarları, ne yapıp ne yapmadığını ve nasıl denetlediğini
 gösterir. Son sayfası hatırlatmaların gelmesi için gereken üç ayarı tek kartta gösterir: Bildirimler, Pil ›
-Kısıtlanmamış ve kapalı Kullanılmayan uygulamayı yönet. Her adım dokununca açılır, yapılınca yeşile döner. Dil,
-tanıtımın sol üstünden seçilebilir. **Hakkında › Watchdog nasıl
-çalışır** tanıtımı yeniden açar.
+Kısıtlanmamış ve kapalı Kullanılmayan uygulamayı yönet. Her adım dokununca açılır, yapılınca yeşile döner.
+**Hakkında › Watchdog nasıl çalışır** tanıtımı yeniden açar.
 
 ### Dil ve tema
 
-Uygulama İngilizce ve Türkçe kullanılabilir. Telefonun dili Türkçeyse Türkçe, değilse İngilizce açılır. Dil tanıtımın
-başından ya da ana ekrandaki **Ayarlar › Dil** satırından değiştirilir. Ekran ve bildirimler seçilen dile geçer.
+Uygulama İngilizce ve Türkçe kullanılabilir. Telefonun dili Türkçeyse Türkçe, değilse İngilizce açılır. Dil ana ekrandaki
+**Ayarlar › Dil** satırından değiştirilir. Ekran ve bildirimler seçilen dile geçer.
 
 Ekran telefonun açık ya da koyu moduna uyar. **Ayarlar › Tema** ile hep açık ya da hep koyu yapılabilir.
 
