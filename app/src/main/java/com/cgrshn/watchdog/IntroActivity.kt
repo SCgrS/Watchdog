@@ -107,8 +107,8 @@ class IntroActivity : Activity() {
     }
 
     /**
-     * The language at the top left: The app opens in English the first time, so the language can be chosen before
-     * reading. The same choice window as Settings › Language. After a choice, the visible notification is rewritten
+     * The language at the top left: The app opens in the phone's language (English if the app does not have it), and
+     * the language can be changed before reading. The same choice window as Settings › Language. After a choice, the visible notification is rewritten
      * silently in the new language and the introduction is rebuilt in it on the same page. The main screen below
      * follows when it comes back ([MainActivity.onResume]).
      */

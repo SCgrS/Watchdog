@@ -55,7 +55,7 @@ class MainActivity : Activity() {
     private val rows = mutableMapOf<String, View>()
     private val locations = mutableMapOf<String, Int>()
 
-    /** The screen opens in the app's chosen language, independent of the phone's language. */
+    /** The screen opens in the app's language ([Store.language]). */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(Localized.context(newBase))
     }

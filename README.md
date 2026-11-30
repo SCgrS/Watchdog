@@ -116,8 +116,8 @@ language can be chosen at the top left.
 
 ### Language and theme
 
-The app can be used in English and Turkish. The default is English, whatever the phone's language. Change it in the
-**Settings › Language** row on the main screen. The screen and the notifications switch to the chosen language.
+The app can be used in English and Turkish. It opens in Turkish on a Turkish phone and in English otherwise. Change it at
+the top of the introduction or in the **Settings › Language** row on the main screen. The screen and the notifications switch to the chosen language.
 
 The screen follows the phone's light or dark mode. **Settings › Theme** can fix it to light or dark.
 

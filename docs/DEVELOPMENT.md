@@ -344,22 +344,25 @@ Nothing runs in the background all the time. The process lives only for a short 
 
 ## Language
 
-The app speaks English and Turkish. The language is chosen in the app (Settings › Language, or at the top of the
-introduction), independent of the phone's language. The default is English.
+The app speaks English and Turkish. Until a language is chosen in the app (Settings › Language, or at the top of the
+introduction), it uses the phone's first language it has, otherwise English, so a Turkish phone opens in Turkish (the
+owner's request, 2026-11-30, before that the default was always English). A chosen language stays, whatever the phone's.
 
 - English texts are in `values/` (the default), Turkish ones in `values-tr/`. The app's name is "Watchdog" in both
   languages (`translatable="false"`). Setting names follow Samsung's One UI in each language (Developer options, Auto
   Blocker, Geliştirici seçenekleri, Otomatik Engelleyici).
-- The choice is `Store.language` (`en` or `tr`, anything else falls back to English). `Localized.context` returns a
-  `createConfigurationContext` for the chosen language. The screen uses it in `attachBaseContext` and `Notifier` uses it
+- The choice is `Store.language` (`en` or `tr`, anything else falls back to English). Nothing stored means "not chosen":
+  `Language.forPhone` then takes the phone's languages from `Resources.getSystem()` (the system's configuration, which
+  the app's own language does not change), most preferred first, as Android does. `Localized.context` returns a
+  `createConfigurationContext` for the app's language. The screen uses it in `attachBaseContext` and `Notifier` uses it
   for every notification, so notifications from the receivers and the job are in the chosen language too. The override
   carries only the language (`Configuration()`), so the screen metrics do not freeze (for example when a split-screen
   window is resized). The localized application context is kept for the background checks, so a new context is not
   built at every check. Contexts of a screen are built fresh and never kept.
 - When the language changes, the visible notification is rewritten silently in the new language, whatever its type
   (`Notifier.rewrite`), the channel name is renewed and the screen is rebuilt.
-- Android's per-app language setting (`localeConfig`) is not used on purpose: The app's language must not follow the
-  phone's language, and Android's per-app language is only available from Android 13. AndroidX is not used, so the
+- Android's per-app language setting (`localeConfig`) is not used on purpose: A language chosen in the app must stay
+  when the phone's language changes, and Android's per-app language is only available from Android 13. AndroidX is not used, so the
   language is applied by hand.
 - Interval, date and list formats are in `Format`, per language: English "Today 10:33", "27 November 10:45", "Every
   6 hours", "A, B and C". Turkish "Bugün 10.33", "27 Kasım 10.45" (Turkish spelling rules separate hours and minutes
@@ -423,7 +426,7 @@ dark). The status card is the main element of the screen.
   permission question (notifications) or the settings page, the same pages as the main screen's warnings (`Readiness`,
   `Page.BATTERY`, `Page.PAUSE`). The steps are read again when the screen comes back. Back, Next (Get started on the
   last page) and Skip, page dots, sideways swipe. The language at the top left (the owner's request, 2026-11-30): A new
-  install opens in English, so the language can be chosen before reading. It opens the same choice window as Settings ›
+  install opens in the phone's language (English if the app does not have it), and it can be changed before reading. It opens the same choice window as Settings ›
   Language and rebuilds the introduction on the same page. The main screen below remembers the language it was built in
   and rebuilds itself when it comes back. The back gesture goes one page back and closes the introduction on the first
   page (`OnBackInvokedCallback` from Android 13, `onBackPressed` on Android 12). It opens by itself while

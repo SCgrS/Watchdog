@@ -6,8 +6,9 @@ import android.os.LocaleList
 import java.util.Locale
 
 /**
- * Applies the chosen language to texts. Whatever the phone's language, the app speaks the language chosen in it (English
- * by default). The screen uses this in [MainActivity.attachBaseContext], notifications in [Notifier]. English texts are
+ * Applies the app's language to texts: The one chosen in the app, until then the phone's language if the app has it,
+ * otherwise English ([Store.language]). The screen uses this in [MainActivity.attachBaseContext], notifications in
+ * [Notifier]. English texts are
  * in `values/` (the default), Turkish ones in `values-tr/`.
  */
 object Localized {

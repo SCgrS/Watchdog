@@ -2,6 +2,7 @@ package com.cgrshn.watchdog
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Resources
 
 /**
  * The app's small persistent store. Not backed up, other apps cannot read it. Values that the schedule depends on go to
@@ -55,10 +56,19 @@ class Store(context: Context) {
         get() = prefs.getBoolean("intro_seen", false)
         set(value) { prefs.edit().putBoolean("intro_seen", value).commit() }
 
-    /** The app's language. The default is English, independent of the phone's language. */
+    /**
+     * The app's language. The one chosen in the app. Until then the phone's language if the app has it, otherwise English,
+     * so a Turkish phone opens in Turkish and the language follows the phone until it is chosen. The phone's languages
+     * come from the system's configuration, which the app's own language does not change.
+     */
     var language: Language
-        get() = Language.fromCode(prefs.getString("language", null))
+        get() = prefs.getString("language", null)?.let(Language::fromCode) ?: Language.forPhone(phoneLanguages())
         set(value) { prefs.edit().putString("language", value.code).commit() }
+
+    private fun phoneLanguages(): List<String> {
+        val locales = Resources.getSystem().configuration.locales
+        return (0 until locales.size()).map { locales[it].language }
+    }
 
     /** Light, dark or following the phone (the default). Android keeps the applied mode itself, see [AppTheme]. */
     var theme: AppTheme

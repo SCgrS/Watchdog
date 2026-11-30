@@ -76,4 +76,15 @@ class FormatTest {
         assertEquals(Language.ENGLISH, Language.fromCode("fr"))
         assertEquals(Language.TURKISH, Language.fromCode("tr"))
     }
+
+    /** Until a language is chosen, the phone's first language the app has, otherwise English. */
+    @Test
+    fun phoneLanguage() {
+        assertEquals(Language.TURKISH, Language.forPhone(listOf("tr")))
+        assertEquals(Language.ENGLISH, Language.forPhone(listOf("en")))
+        assertEquals(Language.TURKISH, Language.forPhone(listOf("de", "tr")))
+        assertEquals(Language.ENGLISH, Language.forPhone(listOf("en", "tr")))
+        assertEquals(Language.ENGLISH, Language.forPhone(listOf("de", "fr")))
+        assertEquals(Language.ENGLISH, Language.forPhone(emptyList()))
+    }
 }

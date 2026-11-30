@@ -14,8 +14,8 @@ object Intervals {
 }
 
 /**
- * The app's languages. Independent of the phone's language, the default is English. Each name is written in its own
- * language, which is how it appears in the language picker.
+ * The app's languages. Until one is chosen in the app, the phone's language is used if the app has it, otherwise English
+ * ([forPhone]). Each name is written in its own language, which is how it appears in the language picker.
  */
 enum class Language(val code: String, val displayName: String, val locale: Locale) {
     ENGLISH("en", "English", Locale.forLanguageTag("en-GB")),
@@ -26,6 +26,14 @@ enum class Language(val code: String, val displayName: String, val locale: Local
         val DEFAULT = ENGLISH
 
         fun fromCode(code: String?): Language = entries.firstOrNull { it.code == code } ?: DEFAULT
+
+        /**
+         * The language for a phone whose languages are [phoneLanguages] (language codes, most preferred first): The
+         * first one the app has, otherwise English. The same way Android picks a language from the phone's list (the
+         * owner's request, 2026-11-30: The app should open in the phone's language).
+         */
+        fun forPhone(phoneLanguages: List<String>): Language =
+            phoneLanguages.firstNotNullOfOrNull { code -> entries.firstOrNull { it.code == code } } ?: DEFAULT
     }
 }
 

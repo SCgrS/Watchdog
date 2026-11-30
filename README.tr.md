@@ -33,7 +33,6 @@ telefonlarda uygulama hata ayıklama ayarlarını ve bilinmeyen uygulama yüklem
 5. Uygulamanın önerdiği gibi **Uygulama bilgileri › Pil › Kısıtlanmamış**'ı seçin. Yoksa Samsung uygulamayı uyutabilir ve
    hatırlatmalar gelmez.
 6. Otomatik Engelleyici'yi yeniden açın.
-7. Uygulama İngilizce açılır. Türkçe için ana ekranda **Settings › Language**'e dokunup **Türkçe**'yi seçin.
 
 APK, Watchdog'un yayım anahtarıyla imzalıdır. Sertifikasının SHA-256 parmak izi
 `32:03:63:47:A0:5B:5C:D3:BA:28:58:37:D7:E4:5A:7C:51:9F:B4:15:E2:FF:62:2E:BE:5B:25:F5:2C:3D:10:6E`.
@@ -113,8 +112,8 @@ tanıtımın sol üstünden seçilebilir. **Hakkında › Watchdog nasıl
 
 ### Dil ve tema
 
-Uygulama İngilizce ve Türkçe kullanılabilir. Varsayılan dil İngilizcedir, telefonun dili ne olursa olsun İngilizce açılır.
-Dil ana ekrandaki **Ayarlar › Dil** satırından değiştirilir. Ekran ve bildirimler seçilen dile geçer.
+Uygulama İngilizce ve Türkçe kullanılabilir. Telefonun dili Türkçeyse Türkçe, değilse İngilizce açılır. Dil tanıtımın
+başından ya da ana ekrandaki **Ayarlar › Dil** satırından değiştirilir. Ekran ve bildirimler seçilen dile geçer.
 
 Ekran telefonun açık ya da koyu moduna uyar. **Ayarlar › Tema** ile hep açık ya da hep koyu yapılabilir.
 
