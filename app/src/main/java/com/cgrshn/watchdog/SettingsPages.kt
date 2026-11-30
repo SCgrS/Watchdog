@@ -30,10 +30,13 @@ object SettingsPages {
     private const val SETTINGS_PACKAGE = "com.android.settings"
 
     /**
-     * The app's own battery page (Unrestricted, Optimized, Restricted). Not in the public SDK: The Settings app (AOSP and
-     * Samsung) declares it for App info's Battery row. If it is missing, App info opens.
+     * App info's Battery row (the same key in AOSP and Samsung's SecSettings). App info opens scrolled to it, and one tap
+     * opens Unrestricted, Optimized and Restricted. That page itself has no entry other apps can open: On the owner's
+     * Galaxy S21 FE (One UI 8) the Settings app opens it only from inside, and the public battery action
+     * (VIEW_ADVANCED_POWER_USAGE_DETAIL) opens the page before it, where the choices are behind an "Allow background usage"
+     * row with a switch that is easily tapped by mistake (the owner's report, 2026-11-30).
      */
-    private const val APP_BATTERY_ACTION = "android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL"
+    private const val APP_INFO_BATTERY_KEY = "battery"
 
     /** Samsung's Auto Blocker screen (exported, needs no permission). */
     private const val AUTO_BLOCKER_SCREEN = "com.samsung.android.rampart.ui.MainSettingActivity"
@@ -87,7 +90,9 @@ object SettingsPages {
             Page.NOTIFICATIONS -> settings(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
             ) + appInfo
-            Page.BATTERY -> settings(Intent(APP_BATTERY_ACTION, packageUri)) + appInfo
+            Page.BATTERY -> settings(
+                highlighted(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, APP_INFO_BATTERY_KEY).setData(packageUri),
+            ) + appInfo
             Page.PAUSE -> settings(Intent(Intent.ACTION_AUTO_REVOKE_PERMISSIONS, packageUri)) + appInfo
             Page.UNKNOWN_APPS -> {
                 val list = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)

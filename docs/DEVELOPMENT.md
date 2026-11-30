@@ -253,15 +253,18 @@ Auto Blocker's page is `com.samsung.android.rampart/.ui.MainSettingActivity`, ac
 `com.samsung.android.rampart.action.MAIN_SETTING_ACTIVITY` (exported, needs no permission). It is opened only when the
 package is a system app. If it cannot be opened,
 Security and privacy (`ACTION_SECURITY_SETTINGS`) opens, and if that fails, the Settings app. The other pages are the
-app's notification settings, the app's own battery page (Unrestricted, Optimized, Restricted) and the "Manage app if
-unused" page (`ACTION_AUTO_REVOKE_PERMISSIONS`), each with App info as the fallback. The battery page has no public
-action: `android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL` with the app's `package:` address is the one the Settings
-app declares for App info's Battery row (the owner's report, 2026-11-30: The battery step opened App info, not the
-battery setting). On the owner's Galaxy S21 FE (One UI 8, Android 16) it opens the app's Battery page, which shows
-"Allow background usage" with a switch. Tapping the row (not the switch) opens Unrestricted, Optimized and Restricted.
-That inner page is a fragment of the Settings app with no action of its own, so it cannot be opened directly. The step
-therefore only says "Choose Unrestricted", which holds on that page, on older Androids (where the Battery page lists the
-three choices itself) and in App info.
+app's notification settings, App info scrolled to its Battery row and the "Manage app if unused" page
+(`ACTION_AUTO_REVOKE_PERMISSIONS`), each with plain App info as the fallback.
+
+The battery choices (Unrestricted, Optimized, Restricted) cannot be opened directly. Checked on the owner's Galaxy S21 FE
+(One UI 8, Android 16) on 2026-11-30, in the phone's own SecSettings code and log: App info's Battery row (key
+`battery`) opens the choices page (`PowerBackgroundUsageDetail`) from inside the Settings app, and no exported activity
+hosts it. The only public battery action, `android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL`, always opens the page
+before it (`AdvancedPowerUsageDetail`), where the choices are behind an "Allow background usage" row whose switch turns
+the app to Restricted when tapped by mistake. A first version opened that page, and the owner asked for the page App
+info's Battery row opens. So App info opens with the Settings search's highlight extras (`:settings:fragment_args_key`
+= `battery`): It is scrolled to the Battery row, and one tap opens the choices. The step and the warning say "Battery ›
+Unrestricted".
 
 ## Decision logic
 
