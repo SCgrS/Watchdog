@@ -45,7 +45,7 @@ TEXTS = {
         "rows": [("USB debugging", "Developer options", "On", "risk"),
                  ("Wireless debugging", "Developer options", "Off", "safe")],
         "shots": [("docs/screen-main.png", "Debugging left on?<br>Watchdog reminds you."),
-                  ("docs/screen-intro.png", "A short tour on first start,<br>in your language."),
+                  ("docs/screen-intro.png", "A short tour on first start,<br>in your phone's language."),
                   ("docs/screen-language.png", "English or Turkish,<br>chosen in the app.")],
     },
     "tr-TR": {
@@ -53,7 +53,7 @@ TEXTS = {
         "rows": [("USB hata ayıklama", "Geliştirici seçenekleri", "Açık", "risk"),
                  ("Kablosuz hata ayıklama", "Geliştirici seçenekleri", "Kapalı", "safe")],
         "shots": [("docs/screen-main-tr.png", "Hata ayıklama açık mı kaldı?<br>Watchdog hatırlatır."),
-                  ("docs/screen-intro-tr.png", "İlk açılışta kısa bir tanıtım,<br>dili de orada seçersiniz."),
+                  ("docs/screen-intro-tr.png", "İlk açılışta kısa bir tanıtım,<br>telefonunuzun dilinde."),
                   ("docs/screen-language-tr.png", "Türkçe ya da İngilizce,<br>uygulamanın içinden seçilir.")],
     },
 }
