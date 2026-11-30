@@ -107,6 +107,7 @@ The app is published on Google Play as well as on GitHub. The package name `com.
   | Data safety | No data collected, no data shared. No internet permission, so nothing leaves the phone |
   | Government app, financial features, health, news | No |
   | Category | Tools |
+  | AI-generated asset declaration (asked when the store listing is saved) | Assets are not labeled: The screenshots are the app's own, the feature graphic and captions are drawn from code by `tools/play_graphics.py` (2026-11-30) |
 
 - **Testing before release:** The developer account is a personal account opened after 13 November 2023. Google Play
   makes such an account run a closed test with at least 12 testers who stay opted in for 14 days in a row before it can
