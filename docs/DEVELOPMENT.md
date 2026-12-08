@@ -91,8 +91,10 @@ The app is published on Google Play as well as on GitHub. The package name `com.
   text) and `images/`. The pictures are drawn by `tools/play_graphics.py` (Python with Pillow, headless Chrome, Roboto
   from Google Fonts): `icon.png` (512 × 512, 32-bit PNG, the adaptive icon's visible 72 dp filling the square, Play adds
   the corners), `featureGraphic.png` (1024 × 500, no alpha) and `phoneScreenshots/` (1080 × 1920, a caption above a
-  screenshot from `docs/`). Play accepts a long side of at most twice the short side, so the phone's own screenshots are
-  cut at the bottom. After the screenshots in `docs/` change, run the script again.
+  screenshot from `docs/`). Play shows the feature graphic cut to 16:9 on some pages (the developer page cuts about
+  68 px from each side), so its content stays at least 136 px from the left and right edge. Play accepts a long side of
+  at most twice the short side, so the phone's own screenshots are cut at the bottom, the check interval dialog at the
+  top. After the screenshots in `docs/` change, run the script again.
 - **Privacy policy:** `PRIVACY.md`, in English and Turkish. Play Console links to
   `https://github.com/SCgrS/Watchdog/blob/main/PRIVACY.md`, so the file must stay at that path.
 - **Play Console declarations (App content):**

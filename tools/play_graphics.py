@@ -4,15 +4,19 @@
 
 - icon.png: 512 x 512, 32-bit PNG. The adaptive icon's visible 72 dp area (18..90 of the 108 dp canvas) fills the
   square, the same symbol and color as the launcher icon. Google Play adds the rounded corners and the shadow itself.
-- featureGraphic.png: 1024 x 500, 24-bit PNG (no alpha), in English and Turkish.
+- featureGraphic.png: 1024 x 500, 24-bit PNG (no alpha), in English and Turkish. Play shows it cut to 16:9 on some pages
+  (the developer page cuts about 68 px from each side), so everything stays at least 136 px from the left and right edge.
 - phoneScreenshots/1.png to 3.png: 1080 x 1920, 24-bit PNG, a caption above a screenshot from docs/. Play accepts a long
-  side of at most twice the short side, so the phone's own screenshots (about 1:2.1) are cut at the bottom.
+  side of at most twice the short side, so the phone's own screenshots (about 1:2.1) are cut at the bottom. Where the
+  picture's lower part matters (the check interval dialog), its top is cut instead, below a whole line of the screen.
 
 Each page is drawn by headless Chrome (no window on the screen, its own temporary profile) and saved with Pillow in the
 format Play expects. The texts use Roboto from Google Fonts, so the script needs the internet.
 """
 
+import base64
 import html
+import io
 import shutil
 import subprocess
 import sys
@@ -46,7 +50,7 @@ TEXTS = {
                  ("Wireless debugging", "Developer options", "Off", "safe")],
         "shots": [("docs/screen-main.png", "Debugging left on?<br>Watchdog reminds you."),
                   ("docs/screen-intro.png", "A short tour on first start,<br>in your phone's language."),
-                  ("docs/screen-language.png", "English or Turkish,<br>chosen in the app.")],
+                  ("docs/screen-interval.png", "You choose how often<br>Watchdog checks.", 178)],
     },
     "tr-TR": {
         "tagline": "Açık kalan USB hata ayıklamayı ve bilinmeyen uygulama iznini hatırlatır",
@@ -54,7 +58,7 @@ TEXTS = {
                  ("Kablosuz hata ayıklama", "Geliştirici seçenekleri", "Kapalı", "safe")],
         "shots": [("docs/screen-main-tr.png", "Hata ayıklama açık mı kaldı?<br>Watchdog hatırlatır."),
                   ("docs/screen-intro-tr.png", "İlk açılışta kısa bir tanıtım,<br>telefonunuzun dilinde."),
-                  ("docs/screen-language-tr.png", "Türkçe ya da İngilizce,<br>uygulamanın içinden seçilir.")],
+                  ("docs/screen-interval-tr.png", "Denetim sıklığını<br>siz seçersiniz.", 178)],
     },
 }
 
@@ -117,27 +121,36 @@ def feature_page(texts: dict) -> str:
         f'<div class="value {kind}"><span class="lamp"></span>{html.escape(value)}</div></div>'
         for name, where, value, kind in texts["rows"])
     style = """<style>
-      .wrap { position: absolute; inset: 0; display: flex; align-items: center; gap: 48px; padding: 0 64px; }
-      .brand { flex: 1 1 0; }
-      .title { font-size: 76px; font-weight: 500; letter-spacing: -0.5px; margin: 28px 0 12px; }
-      .tagline { font-size: 30px; line-height: 40px; color: #A9ABAF; max-width: 400px; }
-      .card { width: 468px; background: #1B1C1E; border-radius: 28px; padding: 4px 0; }
-      .row { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px; }
-      .row + .row { border-top: 1px solid #2A2C2F; margin: 0 0 0 28px; padding-left: 0; }
-      .name { font-size: 25px; white-space: nowrap; }
-      .where { font-size: 19px; color: #7D8085; margin-top: 6px; }
-      .value { font-size: 25px; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+      .wrap { position: absolute; inset: 0; display: flex; align-items: center; gap: 40px; padding: 0 136px; }
+      .brand { flex: 1 1 0; min-width: 0; }
+      .title { font-size: 62px; font-weight: 500; letter-spacing: -0.5px; margin: 24px 0 10px; }
+      .tagline { font-size: 24px; line-height: 32px; color: #A9ABAF; }
+      .card { width: 392px; flex: none; background: #1B1C1E; border-radius: 24px; padding: 4px 0; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; }
+      .row + .row { border-top: 1px solid #2A2C2F; margin: 0 0 0 24px; padding-left: 0; }
+      .name { font-size: 22px; white-space: nowrap; }
+      .where { font-size: 17px; color: #7D8085; margin-top: 6px; }
+      .value { font-size: 22px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
       .lamp { width: 12px; height: 12px; border-radius: 50%; }
       .risk { color: #EDB45E; } .risk .lamp { background: #E9A94B; }
       .safe { color: #A9ABAF; } .safe .lamp { background: #5FBF8C; }
     </style>"""
     return (HEAD % {"w": 1024, "h": 500}) + style + (
-        f'<div class="wrap"><div class="brand">{masked_icon(112)}<div class="title">Watchdog</div>'
+        f'<div class="wrap"><div class="brand">{masked_icon(96)}<div class="title">Watchdog</div>'
         f'<div class="tagline">{html.escape(texts["tagline"])}</div></div>'
         f'<div class="card">{rows}</div></div>')
 
 
-def screenshot_page(image: Path, caption: str) -> str:
+def screenshot_page(image: Path, caption: str, cut_top: int = 0) -> str:
+    """cut_top: rows of the docs/ picture to leave out at the top. The rest then fills the frame down to the page's
+    lower edge (1920 - 360 = 1560), a few pixels wider than the frame, cut evenly at the sides."""
+    source, place = image.as_uri(), ""
+    if cut_top:
+        with Image.open(image) as picture:
+            buffer = io.BytesIO()
+            picture.crop((0, cut_top, picture.width, picture.height)).save(buffer, "PNG")
+        source = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+        place = ".screen { height: 1560px; } .screen img { height: 100%; object-fit: cover; object-position: top; }"
     style = """<style>
       .caption { position: absolute; top: 0; left: 0; right: 0; height: 360px; display: flex; align-items: center;
                  justify-content: center; text-align: center; font-size: 60px; line-height: 76px; font-weight: 500;
@@ -145,9 +158,9 @@ def screenshot_page(image: Path, caption: str) -> str:
       .screen { position: absolute; top: 360px; left: 96px; width: 888px; height: 1600px; overflow: hidden;
                 border-radius: 44px 44px 0 0; border: 2px solid #3B3D41; border-bottom: none; box-sizing: border-box; }
       .screen img { width: 100%; display: block; }
-    </style>"""
+    </style>""" + f"<style>{place}</style>"
     return (HEAD % {"w": 1080, "h": 1920}) + style + (
-        f'<div class="caption">{caption}</div><div class="screen"><img src="{image.as_uri()}"></div>')
+        f'<div class="caption">{caption}</div><div class="screen"><img src="{source}"></div>')
 
 
 def main() -> None:
@@ -158,8 +171,8 @@ def main() -> None:
         shots = images / "phoneScreenshots"
         if shots.exists():
             shutil.rmtree(shots)
-        for number, (source, caption) in enumerate(texts["shots"], start=1):
-            render(screenshot_page(ROOT / source, caption), 1080, 1920, shots / f"{number}.png", "RGB")
+        for number, (source, caption, *cut_top) in enumerate(texts["shots"], start=1):
+            render(screenshot_page(ROOT / source, caption, *cut_top), 1080, 1920, shots / f"{number}.png", "RGB")
 
 
 if __name__ == "__main__":
