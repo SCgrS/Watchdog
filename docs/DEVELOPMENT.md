@@ -59,16 +59,16 @@ In Git Bash, in the project folder:
   such a package cannot update an installed official release. Android installs an update only when it is signed with
   the same key as the installed app. If the release key were lost, the next release could only be installed after
   removing the app (its interval, language and battery setting would have to be set again).
-- For a release, the package is copied to `dist/` (ignored by Git) and attached to the GitHub release as `Watchdog.apk`.
-  The README's download link points to `releases/latest/download/Watchdog.apk`, so the file name stays the same in every
-  release. The version is `versionName` (0.1.6) and `versionCode` (9) in `app/build.gradle.kts`. Every release raises
-  both: `versionCode` by one, `versionName` in its last digit. GitHub and Google Play share the numbers: Play accepts
-  an upload only with a `versionCode` higher than every earlier upload.
+- Since 2026-12-09 the app is distributed only through Google Play (the owner's decision): The README's download link
+  points to the Play listing and the APK is no longer offered for download. Up to 0.1.6 it was attached to the GitHub
+  releases as `Watchdog.apk`. The version is `versionName` (0.1.6) and `versionCode` (9) in `app/build.gradle.kts`.
+  Every release raises both: `versionCode` by one, `versionName` in its last digit. Play accepts an upload only with a
+  `versionCode` higher than every earlier upload.
 - Unit tests run only for the debug variant (`testDebugUnitTest`, the AGP 9 default).
 
 ## Google Play
 
-The app is published on Google Play as well as on GitHub. The package name `com.cgrshn.watchdog` is permanent on Play.
+The app is published on Google Play. The package name `com.cgrshn.watchdog` is permanent on Play.
 
 - **Signing:** Play App Signing with a key that Google generated and keeps (decided 2026-11-19). Watchdog's release key
   is the upload key: The bundle uploaded to Play is signed with it, and Play signs the packages it delivers with its own

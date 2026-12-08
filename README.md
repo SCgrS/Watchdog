@@ -2,7 +2,7 @@
 
 [Türkçe](README.tr.md)
 
-### [⬇ Download for Android (Watchdog.apk)](https://github.com/SCgrS/Watchdog/releases/latest/download/Watchdog.apk)
+### [⬇ Download from Google Play](https://play.google.com/store/apps/details?id=com.cgrshn.watchdog)
 
 Watchdog is a small **Android app that reminds you of settings you left on** after installing an APK: USB and wireless
 debugging, and apps allowed to install unknown apps. It also reminds you of Samsung's Auto Blocker you turned off.
@@ -23,20 +23,11 @@ turn the settings off yourself: The app cannot change any setting.
 Requirements: Android 12 or later. Auto Blocker exists only on Samsung phones (One UI 6 and later). On other phones the
 app watches the debugging settings and Install unknown apps.
 
-1. Download `Watchdog.apk` from the link above on your phone.
-2. On a Samsung phone, turn off **Settings › Security and privacy › Auto Blocker**. While it is on, APKs from outside
-   the Play Store cannot be installed.
-3. Open the file and install it. If the phone asks for permission to install from this source, allow it. Watchdog will
-   remind you to turn this permission off again. If Google Play Protect warns about an unknown app, open the details and
-   choose **Install anyway**. The warning appears because the app does not come from the Play Store.
-4. Open Watchdog. A short introduction explains what it watches. On its last page, complete the three steps: Allow
+1. Install Watchdog from Google Play with the link above.
+2. Open Watchdog. A short introduction explains what it watches. On its last page, complete the three steps: Allow
    notifications, set the battery to Unrestricted and turn off Manage app if unused.
-5. As the app suggests, choose **App info › Battery › Unrestricted**. Otherwise Samsung can put the app to sleep and
+3. As the app suggests, choose **App info › Battery › Unrestricted**. Otherwise Samsung can put the app to sleep and
    reminders will not arrive.
-6. Turn Auto Blocker back on.
-
-The APK is signed with Watchdog's release key. The SHA-256 fingerprint of its certificate is
-`32:03:63:47:A0:5B:5C:D3:BA:28:58:37:D7:E4:5A:7C:51:9F:B4:15:E2:FF:62:2E:BE:5B:25:F5:2C:3D:10:6E`.
 
 To build the app from its source code, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
@@ -122,8 +113,7 @@ The screen follows the phone's light or dark mode. **Settings › Theme** can fi
 
 ## Updating
 
-The app does not update itself. Download the APK of the new version and install it over the old one. Your settings are
-kept.
+Google Play updates the app like your other apps. Your settings are kept.
 
 ## Privacy
 

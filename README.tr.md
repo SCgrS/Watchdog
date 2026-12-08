@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-### [⬇ Android için indir (Watchdog.apk)](https://github.com/SCgrS/Watchdog/releases/latest/download/Watchdog.apk)
+### [⬇ Google Play'den indir](https://play.google.com/store/apps/details?id=com.cgrshn.watchdog)
 
 Watchdog, APK kurmak için açılan hata ayıklama ayarlarını, uygulamalara verilen bilinmeyen uygulama yükleme iznini ve
 kapatılan Otomatik Engelleyici'yi unutmamanız için **hatırlatma yapan küçük bir Android uygulamasıdır**.
@@ -23,19 +23,11 @@ hiçbir ayarı değiştiremez.
 Gereksinim: Android 12 ya da sonrası. Otomatik Engelleyici yalnız Samsung telefonlarda (One UI 6 ve sonrası) vardır, öbür
 telefonlarda uygulama hata ayıklama ayarlarını ve bilinmeyen uygulama yükleme iznini izler.
 
-1. Yukarıdaki bağlantıdan `Watchdog.apk` dosyasını telefona indirin.
-2. Samsung telefonda **Ayarlar › Güvenlik ve gizlilik › Otomatik Engelleyici**'yi kapatın. Açıkken dışarıdan APK kurulmaz.
-3. Dosyayı açıp kurun. Telefon bu kaynaktan kurulum için izin isterse verin. Bu izni yeniden kapatmanızı Watchdog
-   hatırlatır. Google Play Protect bilinmeyen uygulama uyarısı verirse ayrıntıları açıp **Yine de yükle**'yi seçin.
-   Uyarı, uygulama Play Store'dan gelmediği için çıkar.
-4. Watchdog'u açın. Kısa bir tanıtım neye baktığını anlatır. Son sayfasındaki üç adımı tamamlayın: Bildirimlere izin
+1. Yukarıdaki bağlantıdan Watchdog'u Google Play'den kurun.
+2. Watchdog'u açın. Kısa bir tanıtım neye baktığını anlatır. Son sayfasındaki üç adımı tamamlayın: Bildirimlere izin
    verin, pili Kısıtlanmamış yapın ve Kullanılmayan uygulamayı yönet'i kapatın.
-5. Uygulamanın önerdiği gibi **Uygulama bilgileri › Pil › Kısıtlanmamış**'ı seçin. Yoksa Samsung uygulamayı uyutabilir ve
+3. Uygulamanın önerdiği gibi **Uygulama bilgileri › Pil › Kısıtlanmamış**'ı seçin. Yoksa Samsung uygulamayı uyutabilir ve
    hatırlatmalar gelmez.
-6. Otomatik Engelleyici'yi yeniden açın.
-
-APK, Watchdog'un yayım anahtarıyla imzalıdır. Sertifikasının SHA-256 parmak izi
-`32:03:63:47:A0:5B:5C:D3:BA:28:58:37:D7:E4:5A:7C:51:9F:B4:15:E2:FF:62:2E:BE:5B:25:F5:2C:3D:10:6E`.
 
 Uygulamayı kaynak kodundan derlemek için [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) dosyasına bakınız.
 
@@ -118,7 +110,7 @@ Ekran telefonun açık ya da koyu moduna uyar. **Ayarlar › Tema** ile hep aç�
 
 ## Güncelleme
 
-Uygulama kendini güncellemez. Yeni sürümün APK'sını indirip eskisinin üstüne kurun, ayarlarınız korunur.
+Uygulamayı öbür uygulamalarınız gibi Google Play günceller. Ayarlarınız korunur.
 
 ## Veri gizliliği
 
