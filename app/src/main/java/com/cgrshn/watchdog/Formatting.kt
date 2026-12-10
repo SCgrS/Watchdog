@@ -39,19 +39,13 @@ enum class Language(val code: String, val displayName: String, val locale: Local
 
 /** Interval, date and list formats used on the screen and in notifications. */
 object Format {
-    private val LONG_DATE = mapOf(
-        Language.ENGLISH to DateTimeFormatter.ofPattern("EEEE, d MMMM 'at' HH:mm", Language.ENGLISH.locale),
-        // Turkish spelling rules (TDK) separate hours and minutes with a dot.
-        Language.TURKISH to DateTimeFormatter.ofPattern("d MMMM EEEE HH.mm", Language.TURKISH.locale),
-    )
-    private val SHORT_DATE = mapOf(
-        Language.ENGLISH to DateTimeFormatter.ofPattern("d MMMM HH:mm", Language.ENGLISH.locale),
-        Language.TURKISH to DateTimeFormatter.ofPattern("d MMMM HH.mm", Language.TURKISH.locale),
-    )
-    private val TIME = mapOf(
-        Language.ENGLISH to DateTimeFormatter.ofPattern("HH:mm", Language.ENGLISH.locale),
-        Language.TURKISH to DateTimeFormatter.ofPattern("HH.mm", Language.TURKISH.locale),
-    )
+    /**
+     * A formatter is built when it is needed and not kept: A check in the background uses [list] only, so it loads no
+     * date formatting at all. Turkish spelling rules (TDK) separate hours and minutes with a dot.
+     */
+    private fun format(ms: Long, language: Language, zone: ZoneId, english: String, turkish: String): String =
+        DateTimeFormatter.ofPattern(if (language == Language.TURKISH) turkish else english, language.locale)
+            .format(Instant.ofEpochMilli(ms).atZone(zone))
 
     /**
      * English: "Every hour", "Every 6 hours", "Every day", "Every 3 days", "Every week".
@@ -79,29 +73,28 @@ object Format {
 
     /** "Sunday, 15 November at 14:30", "15 Kasım Pazar 14.30". */
     fun date(ms: Long, language: Language = Language.DEFAULT, zone: ZoneId = ZoneId.systemDefault()): String =
-        LONG_DATE.getValue(language).format(Instant.ofEpochMilli(ms).atZone(zone))
+        format(ms, language, zone, "EEEE, d MMMM 'at' HH:mm", "d MMMM EEEE HH.mm")
 
     /** "14:32", "14.32". */
     fun time(ms: Long, language: Language = Language.DEFAULT, zone: ZoneId = ZoneId.systemDefault()): String =
-        TIME.getValue(language).format(Instant.ofEpochMilli(ms).atZone(zone))
+        format(ms, language, zone, "HH:mm", "HH.mm")
 
     /** "27 November 10:45", "27 Kasım 10.45": A date short enough for one line under a setting's name. */
     fun shortDate(ms: Long, language: Language = Language.DEFAULT, zone: ZoneId = ZoneId.systemDefault()): String =
-        SHORT_DATE.getValue(language).format(Instant.ofEpochMilli(ms).atZone(zone))
+        format(ms, language, zone, "d MMMM HH:mm", "d MMMM HH.mm")
 
     /**
      * The last check, as it reads after "Last check:": "Today 14:30", "Yesterday 09:05", "12 November 14:30" or "Bugün
      * 14.30", "Dün 09.05", "12 Kasım 14.30".
      */
     fun lastCheck(ms: Long, now: Long, language: Language = Language.DEFAULT, zone: ZoneId = ZoneId.systemDefault()): String {
-        val time = Instant.ofEpochMilli(ms).atZone(zone)
         val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-        val day = when (time.toLocalDate()) {
+        val day = when (Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()) {
             today -> if (language == Language.TURKISH) "Bugün" else "Today"
             today.minusDays(1) -> if (language == Language.TURKISH) "Dün" else "Yesterday"
-            else -> return SHORT_DATE.getValue(language).format(time)
+            else -> return shortDate(ms, language, zone)
         }
-        return day + " " + TIME.getValue(language).format(time)
+        return day + " " + time(ms, language, zone)
     }
 
     /** "A", "A and B", "A, B and C" or "A ve B", "A, B ve C". */

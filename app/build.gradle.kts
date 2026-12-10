@@ -29,8 +29,8 @@ android {
         applicationId = "com.cgrshn.watchdog"
         minSdk = 31
         targetSdk = 37
-        versionCode = 11
-        versionName = "0.1.8"
+        versionCode = 12
+        versionName = "0.1.9"
     }
 
     signingConfigs {

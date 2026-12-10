@@ -61,7 +61,7 @@ In Git Bash, in the project folder:
   removing the app (its interval, language and battery setting would have to be set again).
 - Since 2026-12-09 the app is distributed only through Google Play (the owner's decision): The README's download link
   points to the Play listing and the APK is no longer offered for download. Up to 0.1.6 it was attached to the GitHub
-  releases as `Watchdog.apk`. The version is `versionName` (0.1.8) and `versionCode` (11) in `app/build.gradle.kts`.
+  releases as `Watchdog.apk`. The version is `versionName` (0.1.9) and `versionCode` (12) in `app/build.gradle.kts`.
   Every release raises both: `versionCode` by one, `versionName` in its last digit. Play accepts an upload only with a
   `versionCode` higher than every earlier upload.
 - Unit tests run only for the debug variant (`testDebugUnitTest`, the AGP 9 default).
@@ -225,6 +225,9 @@ are named on the screen and in the notification, sorted by name.
   switch changes nothing and a reminder about them could never be cleared. Watchdog itself does not ask for the
   permission.
 - If the installed apps cannot be listed, the state is `UNKNOWN` and never counts as on.
+- The apps are listed without details (`getInstalledApplications`), and an app's permissions are read only when its
+  switch is on. Listing every app with its permissions took 3.2 MB and about 80 ms per check on a phone with 435 visible
+  apps. The present way takes 1.3 MB and about 20 ms (2026-12-10).
 - The setting has no settings address, so `SettingChangeJob` and the screen's `ContentObserver` do not see it change.
   After it is turned off, the notification goes away when Watchdog's screen is opened again (coming back from the
   Settings page is enough) or at the next check. Watching app operations of other apps would need `WATCH_APPOPS`, a
@@ -533,6 +536,11 @@ What was checked:
   After a force stop, this phone (One UI 8, Android 16) sends `BOOT_COMPLETED` at every later start of the app's
   process, not only the first. A tap that starts the process then brings the notification back silently, as after a
   restart (`BOOT`).
+- Memory and size (2026-12-10, 0.1.9 against 0.1.8, same phone): The package went from 133 to 123 KB. A check in the
+  background took 10 to 11 MB (PSS) instead of 12.5, the open screen about 1 MB less. After the screen is left, the
+  figure is about the same as before. An empty app takes 5 MB in the background and 21 MB on the screen on this phone,
+  so most of the rest is Android's own. The date formats are built only for the screen, and `buildList` is avoided in
+  the app's own code, since it alone brought 8 KB of the Kotlin library into the package.
 
 Not yet tested on the phone: Turning Install unknown apps off and the notification going away (the phone's settings were
 not changed during the test). The debugging notification turning into "Turn on Auto Blocker now" when the settings go

@@ -56,6 +56,9 @@ object SettingsReader {
      * Not counted: Apps that hold INSTALL_PACKAGES (the phone's own app stores and installers). They install without
      * asking, so their switch changes nothing and a reminder about it could never be cleared.
      *
+     * The list of apps is asked for without details, and an app's permissions only for the few whose switch is on. Asking
+     * for every app's permissions at once brought several megabytes into memory at each check (measured 2026-12-10).
+     *
      * Lint's QueryPermissionsNeeded is suppressed on purpose: The list is meant to hold only the visible apps, and the
      * manifest's <queries> makes the ones that matter visible. QUERY_ALL_PACKAGES is not used.
      */
@@ -66,29 +69,42 @@ object SettingsReader {
         val appOps = context.getSystemService(AppOpsManager::class.java)
         val installed = try {
             if (Build.VERSION.SDK_INT >= 33) {
-                packages.getInstalledPackages(PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
+                packages.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0))
             } else {
                 @Suppress("DEPRECATION")
-                packages.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+                packages.getInstalledApplications(0)
             }
         } catch (_: RuntimeException) {
             // A list too large for one transfer or a dying package service: The state is unknown, never "off".
             return State.UNKNOWN to emptyList()
         }
-        val allowed = installed.mapNotNull { info ->
-            val app = info.applicationInfo ?: return@mapNotNull null
-            val asks = info.requestedPermissions?.contains(Manifest.permission.REQUEST_INSTALL_PACKAGES) == true
-            if (!asks || info.packageName == context.packageName) return@mapNotNull null
-            if (packages.checkPermission(Manifest.permission.INSTALL_PACKAGES, info.packageName) == PackageManager.PERMISSION_GRANTED) {
+        val allowed = installed.mapNotNull { app ->
+            val name = app.packageName
+            if (name == context.packageName) return@mapNotNull null
+            if (appOps.checkOpNoThrow(op, app.uid, name) != AppOpsManager.MODE_ALLOWED) return@mapNotNull null
+            if (!asksToInstall(packages, name)) return@mapNotNull null
+            if (packages.checkPermission(Manifest.permission.INSTALL_PACKAGES, name) == PackageManager.PERMISSION_GRANTED) {
                 return@mapNotNull null
             }
-            val mode = appOps.checkOpNoThrow(op, app.uid, info.packageName)
-            if (mode != AppOpsManager.MODE_ALLOWED) return@mapNotNull null
-            Installer(info.packageName, app.loadLabel(packages).toString().trim().ifEmpty { info.packageName })
+            Installer(name, app.loadLabel(packages).toString().trim().ifEmpty { name })
         }
         val sorted = allowed.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
         return (if (sorted.isEmpty()) State.OFF else State.ON) to sorted
     }
+
+    /** The app asks for REQUEST_INSTALL_PACKAGES in its manifest. */
+    private fun asksToInstall(packages: PackageManager, name: String): Boolean =
+        try {
+            val info = if (Build.VERSION.SDK_INT >= 33) {
+                packages.getPackageInfo(name, PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
+            } else {
+                @Suppress("DEPRECATION")
+                packages.getPackageInfo(name, PackageManager.GET_PERMISSIONS)
+            }
+            info.requestedPermissions?.contains(Manifest.permission.REQUEST_INSTALL_PACKAGES) == true
+        } catch (_: PackageManager.NameNotFoundException) {
+            false
+        }
 
     private fun global(resolver: ContentResolver, key: String): State =
         try {

@@ -41,7 +41,7 @@ Uygulamayı kaynak kodundan derlemek için [docs/DEVELOPMENT.md](docs/DEVELOPMEN
   koyu ya da telefonu izleyen) seçersiniz.
 - **Kapanınca susar:** Ayarı kapattığınız anda bildirim kalkar. Bilinmeyen uygulama yükleme izninde Watchdog'a
   döndüğünüzde kalkar.
-- **Az kaynak:** Arka planda sürekli çalışmaz. Sistem denetim anında uygulamayı kısa bir an uyandırır. Paket yaklaşık 85 KB'tır,
+- **Az kaynak:** Arka planda sürekli çalışmaz. Sistem denetim anında uygulamayı kısa bir an uyandırır. Paket yaklaşık 120 KB'tır,
   başka bir kütüphaneye bağlı değildir.
 
 ## Ne yapar

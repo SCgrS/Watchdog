@@ -1,0 +1,1 @@
+Denetim hafifledi: Daha az bellek, daha hızlı denetim, daha küçük uygulama.

@@ -162,11 +162,10 @@ class MainActivity : Activity() {
      * nothing is left on (a big "all clear" was misleading while the other settings were unknown).
      */
     private fun summary(snapshot: Snapshot): String {
-        val onSettings = buildList {
-            if (snapshot.usb == State.ON) add(getString(R.string.usb_debugging))
-            if (snapshot.wireless == State.ON) add(getString(R.string.wireless_debugging))
-            if (snapshot.unknownApps == State.ON) add(getString(R.string.unknown_apps))
-        }
+        val onSettings = mutableListOf<String>()
+        if (snapshot.usb == State.ON) onSettings += getString(R.string.usb_debugging)
+        if (snapshot.wireless == State.ON) onSettings += getString(R.string.wireless_debugging)
+        if (snapshot.unknownApps == State.ON) onSettings += getString(R.string.unknown_apps)
         return when {
             onSettings.size == 1 -> getString(R.string.summary_one_on, onSettings[0])
             onSettings.size > 1 -> getString(R.string.summary_many_on, onSettings.size)

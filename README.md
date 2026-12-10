@@ -42,7 +42,7 @@ To build the app from its source code, see [docs/DEVELOPMENT.md](docs/DEVELOPMEN
 - **Quiet when off:** The notification goes away as soon as you turn the setting off. For Install unknown apps, it goes
   when you come back to Watchdog.
 - **Light:** It does not run in the background all the time. The system wakes it for a moment at check time. The package
-  is about 85 KB and depends on no other library.
+  is about 120 KB and depends on no other library.
 
 ## What it does
 

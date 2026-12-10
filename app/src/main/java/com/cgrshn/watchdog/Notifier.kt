@@ -141,18 +141,18 @@ object Notifier {
      * Names of the settings left on, in the order of the screen. Install unknown apps carries the apps it is allowed for:
      * "Install unknown apps (Chrome and My Files)".
      */
-    fun leftOnNames(context: Context, snapshot: Snapshot): List<String> = buildList {
-        if (snapshot.usb == State.ON) add(context.getString(R.string.usb_debugging))
-        if (snapshot.wireless == State.ON) add(context.getString(R.string.wireless_debugging))
+    fun leftOnNames(context: Context, snapshot: Snapshot): List<String> {
+        val names = mutableListOf<String>()
+        if (snapshot.usb == State.ON) names += context.getString(R.string.usb_debugging)
+        if (snapshot.wireless == State.ON) names += context.getString(R.string.wireless_debugging)
         if (snapshot.unknownApps == State.ON) {
-            add(
-                context.getString(
-                    R.string.unknown_apps_for,
-                    context.getString(R.string.unknown_apps),
-                    Format.list(snapshot.installers.map { it.label }, Store(context).language),
-                ),
+            names += context.getString(
+                R.string.unknown_apps_for,
+                context.getString(R.string.unknown_apps),
+                Format.list(snapshot.installers.map { it.label }, Store(context).language),
             )
         }
+        return names
     }
 
     /** Opens the app's screen. If the app is already open, it comes to the front instead of opening again. */

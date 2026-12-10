@@ -1,0 +1,1 @@
+Checks are lighter: Less memory, a quicker check and a smaller app.
