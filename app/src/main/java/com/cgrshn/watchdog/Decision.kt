@@ -53,8 +53,8 @@ enum class Trigger {
     SOFT,
 
     /**
-     * The user tapped Check on the screen: A notification that should be visible is shown silently (the user is already
-     * looking at the screen). The next check is set one interval later.
+     * The user tapped Check on the screen: The result is told on the screen, so no notification appears. One that is
+     * already visible is updated or removed silently. The next check is set one interval later.
      */
     MANUAL,
 }
@@ -123,7 +123,8 @@ object Decision {
             type == null -> Delivery.REMOVE
             type == ReminderType.AUTO_BLOCKER_REMINDER && visible == type -> Delivery.LEAVE
             trigger == Trigger.ALARM -> Delivery.ALERT
-            trigger == Trigger.BOOT || trigger == Trigger.MANUAL -> Delivery.SHOW_SILENTLY
+            trigger == Trigger.BOOT -> Delivery.SHOW_SILENTLY
+            trigger == Trigger.MANUAL -> Delivery.UPDATE_SILENTLY
             type == ReminderType.AUTO_BLOCKER_REMINDER -> Delivery.SHOW_SILENTLY
             else -> Delivery.UPDATE_SILENTLY
         }
@@ -132,10 +133,11 @@ object Decision {
 
     /**
      * A check whose time has come (or was missed while the phone was off) is done as a full check, whatever started it.
-     * This way another app cannot postpone the check with a fake "setting changed" signal.
+     * This way another app cannot postpone the check with a fake "setting changed" signal. The Check button is the
+     * exception: Only the user can press it, the result is on the screen, and it starts the interval again by itself.
      */
     fun effectiveTrigger(trigger: Trigger, scheduledAt: Long, now: Long): Trigger =
-        if (scheduledAt in 1..now) Trigger.ALARM else trigger
+        if (trigger != Trigger.MANUAL && scheduledAt in 1..now) Trigger.ALARM else trigger
 
     /**
      * The time to set again. The stored time is never pushed later, it is only capped at now + interval (when the interval

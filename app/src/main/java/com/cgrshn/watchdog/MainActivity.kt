@@ -108,8 +108,8 @@ class MainActivity : Activity() {
     }
 
     /**
-     * Manual check: The settings are read right away, and if one is on, the notification is shown silently. The result is
-     * told in a short message. The next check is set one interval later.
+     * Manual check: The settings are read right away and the result is told in a short message. No notification appears,
+     * one that is already visible is only updated. The next check is set one interval later.
      */
     private fun checkNow() {
         val snapshot = Checker.check(this, Trigger.MANUAL)

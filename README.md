@@ -76,8 +76,7 @@ come back to Watchdog or at the next check.
 ### Manual check
 
 The **Check** button on the main screen looks at the settings right away and tells the result in a short message (such
-as "Checked: USB debugging on"). If a setting is on, the notification appears silently. The next check moves to one
-interval from that moment.
+as "Checked: USB debugging on"). No notification appears. The next check moves to one interval from that moment.
 
 ### Auto Blocker
 

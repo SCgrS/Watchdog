@@ -74,7 +74,7 @@ sonraki denetimde kalkar.
 ### Elle denetim
 
 Ana ekrandaki **Denetle** düğmesi ayarlara hemen bakar ve sonucu kısa bir iletiyle söyler ("Denetlendi: USB hata ayıklama
-açık" gibi). Açık ayar varsa bildirim sessizce gelir. Sonraki denetim o andan bir aralık sonraya kayar.
+açık" gibi). Bildirim gelmez. Sonraki denetim o andan bir aralık sonraya kayar.
 
 ### Otomatik Engelleyici
 

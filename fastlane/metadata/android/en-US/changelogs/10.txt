@@ -1,0 +1,1 @@
+The Check button tells the result in a short message only and no longer brings a notification.

@@ -214,10 +214,17 @@ class DecisionTest {
     }
 
     @Test
-    fun manualCheckShowsOnSettingSilently() {
+    fun manualCheckRaisesNoNotification() {
         val outcome = Decision.decide(usbOn, visible = null, trigger = Trigger.MANUAL)
         assertEquals(ReminderType.LEFT_ON, outcome.type)
-        assertEquals(Delivery.SHOW_SILENTLY, outcome.delivery)
+        assertEquals(Delivery.UPDATE_SILENTLY, outcome.delivery)
+    }
+
+    @Test
+    fun manualCheckDoesNotBringTheAutoBlockerReminder() {
+        val outcome = Decision.decide(allOff, visible = null, trigger = Trigger.MANUAL, autoBlockerPending = true)
+        assertEquals(ReminderType.AUTO_BLOCKER_REMINDER, outcome.type)
+        assertEquals(Delivery.UPDATE_SILENTLY, outcome.delivery)
     }
 
     @Test
@@ -234,8 +241,8 @@ class DecisionTest {
     }
 
     @Test
-    fun overdueCheckIsAFullCheckOnManualCheckToo() {
-        assertEquals(Trigger.ALARM, Decision.effectiveTrigger(Trigger.MANUAL, scheduledAt = 900, now = 1_000))
+    fun manualCheckStaysQuietWhenTheCheckIsOverdue() {
+        assertEquals(Trigger.MANUAL, Decision.effectiveTrigger(Trigger.MANUAL, scheduledAt = 900, now = 1_000))
         assertEquals(Trigger.MANUAL, Decision.effectiveTrigger(Trigger.MANUAL, scheduledAt = 1_001, now = 1_000))
     }
 

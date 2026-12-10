@@ -1,0 +1,1 @@
+Denetle düğmesi sonucu yalnızca kısa bir iletiyle söyler, artık bildirim getirmez.

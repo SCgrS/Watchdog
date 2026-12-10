@@ -61,7 +61,7 @@ In Git Bash, in the project folder:
   removing the app (its interval, language and battery setting would have to be set again).
 - Since 2026-12-09 the app is distributed only through Google Play (the owner's decision): The README's download link
   points to the Play listing and the APK is no longer offered for download. Up to 0.1.6 it was attached to the GitHub
-  releases as `Watchdog.apk`. The version is `versionName` (0.1.6) and `versionCode` (9) in `app/build.gradle.kts`.
+  releases as `Watchdog.apk`. The version is `versionName` (0.1.7) and `versionCode` (10) in `app/build.gradle.kts`.
   Every release raises both: `versionCode` by one, `versionName` in its last digit. Play accepts an upload only with a
   `versionCode` higher than every earlier upload.
 - Unit tests run only for the debug variant (`testDebugUnitTest`, the AGP 9 default).
@@ -295,13 +295,13 @@ How it is delivered depends on what started the check:
 | `ALARM` | The chosen interval is over (`CheckReceiver`) | `ALERT`: Shown with sound and vibration, again at every interval while the setting stays on |
 | `BOOT` | Phone start, app update or clock change (`BootReceiver`) | `SHOW_SILENTLY`: Puts back the notification a restart removed |
 | `SOFT` | A setting change (`SettingChangeJob`), the screen opening or a setting changing while it is open, a language change | `UPDATE_SILENTLY`: A visible notification is refreshed or removed, no new one appears |
-| `MANUAL` | The Check button | `SHOW_SILENTLY`, and the result is told in a `Toast` |
+| `MANUAL` | The Check button | `UPDATE_SILENTLY`, and the result is told in a `Toast`: No notification appears (the owner's request, 2026-12-10) |
 
 - When no type applies, the delivery is `REMOVE`. An Auto Blocker reminder that is already visible is left alone
   (`LEAVE`): It never sounds again. A new Auto Blocker reminder appears silently even on a `SOFT` trigger, as soon as the
   settings left on go off.
 - A check whose stored time has passed (also when it passed while the phone was off) is a full `ALARM` check, whatever
-  started it (`Decision.effectiveTrigger`).
+  started it, except the Check button, which never alerts (`Decision.effectiveTrigger`).
 - **Pending Auto Blocker reminder:** When a check sees a setting left on while Auto Blocker cannot be read, the
   `auto_blocker_pending` flag is stored. When the settings go off, the reminder appears silently even if the debugging
   notification was never seen, and the flag is cleared once the reminder is posted. It is also cleared as soon as Auto
@@ -517,6 +517,11 @@ What was checked:
   showed the button, Android's permission question opened, and after allowing the line "Notifications are allowed"
   appeared. Share opened the share sheet with the text and the Play address. Rate opened the Play Store, which showed
   "Item not found": During the closed test the listing is visible only to testers, and the phone's account is not one.
+- Check and Rate (2026-12-10, 0.1.7): With two settings on, Check brought only the short message, the status bar and the
+  notification shade stayed as they were (0.1.6 added the notification). A notification that was already visible stayed,
+  with no pop-up. Rate opens the public listing as Play's bottom sheet. "Rate this app" is two swipes down, below Play's
+  own recommendations: `showAllReviews`, `reviewId` and the `https` address all open the same place, so no address leads
+  to the stars.
 
 Not yet tested on the phone: Turning Install unknown apps off and the notification going away (the phone's settings were
 not changed during the test). The debugging notification turning into "Turn on Auto Blocker now" when the settings go
