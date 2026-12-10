@@ -1,0 +1,1 @@
+Hatırlatma bildirimine dokununca bildirim kapanır. Ayar açık kalırsa bir sonraki denetimde yeniden gelir.

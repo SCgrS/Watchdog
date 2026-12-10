@@ -119,12 +119,19 @@ object SettingsPages {
         .putExtra(FRAGMENT_ARGS, Bundle().apply { putString(HIGHLIGHT_KEY, key) })
 }
 
-/** Invisible in-between screen: Turns a request from a notification into a settings page and closes. Not exported. */
+/**
+ * Invisible in-between screen for a request from a notification: Opens the settings page it names, or without one (the
+ * Show details button) closes the notification and opens the app. Then it closes itself. Not exported.
+ */
 class SettingsOpenerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val name = intent?.getStringExtra(PAGE)
-        Page.entries.firstOrNull { it.name == name }?.let { SettingsPages.open(this, it) }
+        if (name == null) {
+            Notifier.showDetails(this)
+        } else {
+            Page.entries.firstOrNull { it.name == name }?.let { SettingsPages.open(this, it) }
+        }
         finish()
     }
 

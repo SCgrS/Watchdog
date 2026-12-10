@@ -61,7 +61,7 @@ In Git Bash, in the project folder:
   removing the app (its interval, language and battery setting would have to be set again).
 - Since 2026-12-09 the app is distributed only through Google Play (the owner's decision): The README's download link
   points to the Play listing and the APK is no longer offered for download. Up to 0.1.6 it was attached to the GitHub
-  releases as `Watchdog.apk`. The version is `versionName` (0.1.7) and `versionCode` (10) in `app/build.gradle.kts`.
+  releases as `Watchdog.apk`. The version is `versionName` (0.1.8) and `versionCode` (11) in `app/build.gradle.kts`.
   Every release raises both: `versionCode` by one, `versionName` in its last digit. Play accepts an upload only with a
   `versionCode` higher than every earlier upload.
 - Unit tests run only for the debug variant (`testDebugUnitTest`, the AGP 9 default).
@@ -244,6 +244,12 @@ together, so Auto Blocker is not forgotten on the way. Every notification has on
 app too. It replaced an Auto Blocker button (the owner's request, 2026-11-20): The same button on every phone, and the
 Samsung setting stays on the screen. Tapping the Auto Blocker notifications opens Auto Blocker's page directly, through
 the non-exported `SettingsOpenerActivity`.
+
+A tap also closes the notification, whatever its type (the owner's request, 2026-12-10. Up to 0.1.7 only the Auto
+Blocker reminder closed). For the body this is Android's `setAutoCancel`. Android does not close a notification when its
+button is tapped, so Show details goes through `SettingsOpenerActivity` without a page, which closes the notification
+and opens the app (`Notifier.showDetails`). The app opening does not bring it back: A `SOFT` check only updates a
+visible notification. The next `ALARM` check shows it again while the setting stays on, and a `BOOT` check silently.
 
 The Auto Blocker row appears only on phones that have Auto Blocker (Samsung, One UI 6 and later). Other phones have no
 such switch (checked 2026-11-20): Xiaomi's global HyperOS and Honor's MagicOS allow installing unknown apps per app,

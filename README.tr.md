@@ -50,9 +50,9 @@ Uygulamayı kaynak kodundan derlemek için [docs/DEVELOPMENT.md](docs/DEVELOPMEN
 
 Uygulama seçtiğiniz aralık dolunca USB hata ayıklamaya, kablosuz hata ayıklamaya ve bilinmeyen uygulama yükleme iznine
 bakar. Biri açıksa bildirim gelir. Bildirimin başlığı açık olan ayarı ya da kaç ayarın açık olduğunu söyler. Bildirime
-ya da bildirimdeki **Ayrıntıları göster** düğmesine dokununca Watchdog açılır: Ayarlar ve Otomatik Engelleyici aynı
-ekranda görünür, ayarları kapatırken Otomatik Engelleyici unutulmaz. Ekranda bir ayarın satırına dokununca o ayar
-açılır. Ayarı kapatana dek bildirim yerinde kalır, her aralıkta yeniden uyarır. Telefon o sırada kapalıysa denetim
+ya da bildirimdeki **Ayrıntıları göster** düğmesine dokununca Watchdog açılır ve bildirim kapanır: Ayarlar ve Otomatik
+Engelleyici aynı ekranda görünür, ayarları kapatırken Otomatik Engelleyici unutulmaz. Ekranda bir ayarın satırına
+dokununca o ayar açılır. Ayar açık kaldıkça uygulama her aralıkta yeniden uyarır. Telefon o sırada kapalıysa denetim
 açılınca yapılır. Telefon yeniden başlayınca bildirim sessizce geri gelir.
 
 Ayar açarken ya da uygulamayı açtığınızda bildirim gelmez. Uygulama yalnız aralık dolunca uyarır.

@@ -23,6 +23,9 @@ object Notifier {
     /** Request code of the pending intent that opens the app (the settings pages start at 100). */
     private const val OPEN_APP_REQUEST = 1
 
+    /** Request code of the Show details button's pending intent. */
+    private const val DETAILS_REQUEST = 2
+
     fun createChannel(base: Context) {
         val context = Localized.context(base)
         val channel = NotificationChannel(
@@ -115,7 +118,6 @@ object Notifier {
                     .setContentText(text)
                     .setStyle(Notification.BigTextStyle().bigText(text))
                     .setContentIntent(openAppIntent(context))
-                    .setAutoCancel(false)
             }
             ReminderType.AUTO_BLOCKER_OFF -> {
                 val text = context.getString(R.string.notification_auto_blocker_off_text)
@@ -123,7 +125,6 @@ object Notifier {
                     .setContentText(text)
                     .setStyle(Notification.BigTextStyle().bigText(text))
                     .setContentIntent(SettingsPages.pendingIntent(context, Page.AUTO_BLOCKER))
-                    .setAutoCancel(false)
             }
             ReminderType.AUTO_BLOCKER_REMINDER -> {
                 val text = context.getString(R.string.notification_auto_blocker_reminder_text)
@@ -131,7 +132,6 @@ object Notifier {
                     .setContentText(text)
                     .setStyle(Notification.BigTextStyle().bigText(text))
                     .setContentIntent(SettingsPages.pendingIntent(context, Page.AUTO_BLOCKER))
-                    .setAutoCancel(true)
             }
         }
         return builder.build()
@@ -155,17 +155,34 @@ object Notifier {
         }
     }
 
-    /**
-     * A tap opens the app's screen. If the app is already open, it comes to the front instead of opening again. Immutable
-     * intent with an explicit component.
-     */
+    /** Opens the app's screen. If the app is already open, it comes to the front instead of opening again. */
+    private fun appScreen(context: Context): Intent = Intent(context, MainActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
+    /** A tap opens the app's screen. Immutable intent with an explicit component. */
     private fun openAppIntent(context: Context): PendingIntent = PendingIntent.getActivity(
         context,
         OPEN_APP_REQUEST,
-        Intent(context, MainActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        appScreen(context),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
+
+    /**
+     * The Show details button. Android closes a notification by itself only when its body is tapped, not its button, so
+     * the button goes through [SettingsOpenerActivity], which calls [showDetails].
+     */
+    private fun detailsIntent(context: Context): PendingIntent = PendingIntent.getActivity(
+        context,
+        DETAILS_REQUEST,
+        Intent(context, SettingsOpenerActivity::class.java),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    /** Show details was tapped: Closes the notification and opens the app's screen. */
+    fun showDetails(context: Context) {
+        manager(context).cancel(ID)
+        context.startActivity(appScreen(context))
+    }
 
     /**
      * The notification is marked private (VISIBILITY_PRIVATE) with a public version without content. When the phone is set
@@ -189,6 +206,9 @@ object Notifier {
             .setPublicVersion(lockScreen)
             .setShowWhen(true)
             .setOnlyAlertOnce(silent)
+            // A tap closes the notification (the owner's request, 2026-12-10). While the setting stays on, the next check
+            // shows it again.
+            .setAutoCancel(true)
             .addExtras(Bundle().apply { putString(TYPE, type.name) })
             // Every notification has one button, Show details, which opens the app. It replaced an Auto Blocker button
             // (the owner's request, 2026-11-20): The same button on every phone, the Samsung setting is on the screen.
@@ -196,7 +216,7 @@ object Notifier {
                 Notification.Action.Builder(
                     Icon.createWithResource(context, R.drawable.ic_notification),
                     context.getString(R.string.notification_details),
-                    openAppIntent(context),
+                    detailsIntent(context),
                 ).build(),
             )
             .also { builder ->

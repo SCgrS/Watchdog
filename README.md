@@ -50,10 +50,10 @@ To build the app from its source code, see [docs/DEVELOPMENT.md](docs/DEVELOPMEN
 
 When the interval you chose is over, the app looks at USB debugging, wireless debugging and Install unknown apps. If one
 is on, a notification appears. Its title names the setting that is on, or says how many are on. Tapping the notification
-or its **Show details** button opens Watchdog: The settings and Auto Blocker are on the same screen, so Auto Blocker is
-not forgotten while you turn the settings off. Tapping a setting's row on the screen opens that setting. The
-notification stays until you turn the setting off and alerts you again at every interval. If the phone is off at that
-time, the check runs when it starts. After a restart the notification comes back silently.
+or its **Show details** button opens Watchdog and closes the notification: The settings and Auto Blocker are on the same
+screen, so Auto Blocker is not forgotten while you turn the settings off. Tapping a setting's row on the screen opens
+that setting. While the setting stays on, the app alerts you again at every interval. If the phone is off at that time,
+the check runs when it starts. After a restart the notification comes back silently.
 
 No notification appears while you change settings or when you open the app. The app alerts you only when the interval
 is over.

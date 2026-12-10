@@ -1,0 +1,1 @@
+Tapping the reminder now closes it. If the setting stays on, it comes back at the next check.
