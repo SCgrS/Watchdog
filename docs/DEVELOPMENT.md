@@ -528,6 +528,11 @@ What was checked:
   with no pop-up. Rate opens the public listing as Play's bottom sheet. "Rate this app" is two swipes down, below Play's
   own recommendations: `showAllReviews`, `reviewId` and the `https` address all open the same place, so no address leads
   to the stars.
+- Closing on tap (2026-12-10, 0.1.8): With two settings on, the notification closed and the app opened, tapped on its
+  body and on Show details, with the app's process running and not running, and in the release package. One exception:
+  After a force stop, this phone (One UI 8, Android 16) sends `BOOT_COMPLETED` at every later start of the app's
+  process, not only the first. A tap that starts the process then brings the notification back silently, as after a
+  restart (`BOOT`).
 
 Not yet tested on the phone: Turning Install unknown apps off and the notification going away (the phone's settings were
 not changed during the test). The debugging notification turning into "Turn on Auto Blocker now" when the settings go
